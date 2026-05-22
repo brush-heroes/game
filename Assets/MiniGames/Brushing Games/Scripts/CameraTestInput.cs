@@ -408,11 +408,9 @@ public class CameraTestInput : MonoBehaviour
         if (ninoSucio == null)
             return;
 
-        int score = BrushingScoreManager.Instance != null
-            ? BrushingScoreManager.Instance.CurrentScore
-            : 0;
-
-        bool showCleanChild = score > cleanChildScoreThreshold;
+        bool showCleanChild = BrushingScoreManager.Instance != null
+            ? BrushingScoreManager.Instance.HasMetSuccessScore()
+            : false;
 
         if (ninoRenderer != null)
         {

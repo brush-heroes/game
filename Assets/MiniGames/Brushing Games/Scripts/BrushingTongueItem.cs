@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class BrushingTongueItem : MonoBehaviour
@@ -10,14 +11,18 @@ public class BrushingTongueItem : MonoBehaviour
 
     private Vector2 direction;
     private Collider2D tongueBounds;
-    private Collider2D itemCollider;
     private TongueGameManager manager;
+    private SpriteRenderer spriteRenderer;
+    private bool isBusy;
+    private Coroutine warningBlinkRoutine;
+
+    public bool CanInteract => !isBusy && gameObject.activeInHierarchy;
 
     public void Init(Collider2D bounds, TongueGameManager gameManager)
     {
         tongueBounds = bounds;
         manager = gameManager;
-        itemCollider = GetComponent<Collider2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
 
         direction = Random.insideUnitCircle.normalized;
 
@@ -27,10 +32,10 @@ public class BrushingTongueItem : MonoBehaviour
 
     private void Update()
     {
-        if (tongueBounds == null) return;
+        if (isBusy || tongueBounds == null)
+            return;
 
         transform.Translate(direction * speed * Time.deltaTime);
-
         CheckBounds();
     }
 
@@ -42,17 +47,49 @@ public class BrushingTongueItem : MonoBehaviour
             transform.Translate(direction * speed * Time.deltaTime * 2f);
         }
     }
+
     public void Select()
     {
-        if (manager == null) return;
+        if (!CanInteract || manager == null)
+            return;
 
         if (isDirt)
-        {
             manager.RemoveDirt(this);
-        }
         else
-        {
             manager.ClickedHygieneItem(this);
+    }
+
+    public void SetBusy(bool busy)
+    {
+        isBusy = busy;
+    }
+
+    public void StartIdleWarningBlink(float interval)
+    {
+        StopIdleWarningBlink();
+        warningBlinkRoutine = StartCoroutine(CoIdleWarningBlink(interval));
+    }
+
+    public void StopIdleWarningBlink()
+    {
+        if (warningBlinkRoutine != null)
+        {
+            StopCoroutine(warningBlinkRoutine);
+            warningBlinkRoutine = null;
+        }
+
+        if (spriteRenderer != null)
+            spriteRenderer.enabled = true;
+    }
+
+    private IEnumerator CoIdleWarningBlink(float interval)
+    {
+        while (true)
+        {
+            if (spriteRenderer != null)
+                spriteRenderer.enabled = !spriteRenderer.enabled;
+
+            yield return new WaitForSeconds(interval);
         }
     }
 }
