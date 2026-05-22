@@ -17,6 +17,20 @@ public class InstructionPanelUI : MonoBehaviour
 
     private Action currentOnContinue;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Awake()
+    *
+    * Purpose: Resuelve la raíz del panel si falta y enlaza el botón Continuar al manejador de clic.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Awake()
     {
         if (panelRoot == null)
@@ -26,6 +40,20 @@ public class InstructionPanelUI : MonoBehaviour
             continueButton.onClick.AddListener(HandleContinueClicked);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void Show(string message, Action onContinue)
+    *
+    * Purpose: Muestra el panel con el texto de instrucción y guarda la acción a ejecutar al pulsar Continuar.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void Show(string message, Action onContinue)
     {
         currentOnContinue = onContinue;
@@ -39,12 +67,40 @@ public class InstructionPanelUI : MonoBehaviour
             panelRoot.SetActive(true);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void Hide()
+    *
+    * Purpose: Oculta el panel de instrucciones desactivando su raíz en la jerarquía.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void Hide()
     {
         if (panelRoot != null)
             panelRoot.SetActive(false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleContinueClicked()
+    *
+    * Purpose: Oculta el panel, invoca el callback registrado en Show y limpia la referencia pendiente.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleContinueClicked()
     {
         Action cb = currentOnContinue;
@@ -53,4 +109,3 @@ public class InstructionPanelUI : MonoBehaviour
         cb?.Invoke();
     }
 }
-

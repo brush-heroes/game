@@ -214,6 +214,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 2
   subZone: 0
+  overlapPriority: 5
 --- !u!1 &28314368
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,7 +276,7 @@ MonoBehaviour:
   itemsContainer: {fileID: 1446100840}
   messageText: {fileID: 0}
   spawnPadding: 0.3
-  idleTimeoutSeconds: 4
+  idleTimeoutSeconds: 2
   blinkDuration: 1.5
   blinkInterval: 0.12
 --- !u!1 &39485458
@@ -598,6 +599,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 0
   subZone: 0
+  overlapPriority: 5
 --- !u!1 &65625346
 GameObject:
   m_ObjectHideFlags: 0
@@ -1890,6 +1892,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 1
   subZone: 1
+  overlapPriority: 5
 --- !u!1 &206913253 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4915471346870489686, guid: a094bb85a41c50c4da24d6fcec497adb, type: 3}
@@ -2031,6 +2034,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 2
   subZone: 2
+  overlapPriority: 5
 --- !u!1 &208522890
 GameObject:
   m_ObjectHideFlags: 0
@@ -3261,6 +3265,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 0
   subZone: 1
+  overlapPriority: 5
 --- !u!1 &345298630 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4915471346870489686, guid: a094bb85a41c50c4da24d6fcec497adb, type: 3}
@@ -3930,6 +3935,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 1
   subZone: 2
+  overlapPriority: 5
 --- !u!1 &466752874
 GameObject:
   m_ObjectHideFlags: 0
@@ -4332,6 +4338,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 2
   subZone: 0
+  overlapPriority: 5
 --- !u!1001 &503644956
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4760,6 +4767,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 0
   subZone: 2
+  overlapPriority: 5
 --- !u!1 &603473360
 GameObject:
   m_ObjectHideFlags: 0
@@ -5045,6 +5053,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 2
   subZone: 1
+  overlapPriority: 5
 --- !u!1 &643427638 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8286795072919828109, guid: c58d3b848855594469761563d21a4d4e, type: 3}
@@ -5274,6 +5283,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 2
   subZone: 1
+  overlapPriority: 5
 --- !u!1 &670140239 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6653810299076708881, guid: 0e1f0ca49d4a17242aa0cd31aa8df2c8, type: 3}
@@ -6757,6 +6767,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   brush: {fileID: 760057357}
+  zoneSwitchDelay: 0.08
+  overlapRefreshInterval: 0.05
 --- !u!1 &776739795
 GameObject:
   m_ObjectHideFlags: 0
@@ -7442,6 +7454,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 1
   subZone: 1
+  overlapPriority: 5
 --- !u!1 &832309591
 GameObject:
   m_ObjectHideFlags: 0
@@ -8027,6 +8040,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 0
   subZone: 1
+  overlapPriority: 5
 --- !u!1 &910403484
 GameObject:
   m_ObjectHideFlags: 0
@@ -10247,6 +10261,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 0
   subZone: 0
+  overlapPriority: 5
 --- !u!1 &1205969737
 GameObject:
   m_ObjectHideFlags: 0
@@ -11229,6 +11244,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 1
   subZone: 0
+  overlapPriority: 5
 --- !u!1 &1326828869
 GameObject:
   m_ObjectHideFlags: 0
@@ -12596,6 +12612,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 0
   subZone: 2
+  overlapPriority: 5
 --- !u!1 &1446100839
 GameObject:
   m_ObjectHideFlags: 0
@@ -13317,6 +13334,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 2
   subZone: 2
+  overlapPriority: 5
 --- !u!1 &1554492355 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6653810299076708881, guid: 0e1f0ca49d4a17242aa0cd31aa8df2c8, type: 3}
@@ -13666,6 +13684,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 1
   subZone: 0
+  overlapPriority: 5
 --- !u!1 &1623889654 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6653810299076708881, guid: 0e1f0ca49d4a17242aa0cd31aa8df2c8, type: 3}
@@ -14457,6 +14476,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   zoneType: 1
   subZone: 2
+  overlapPriority: 5
 --- !u!1001 &1710192425
 PrefabInstance:
   m_ObjectHideFlags: 0

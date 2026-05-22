@@ -24,6 +24,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
     private float pendingZoneTimer;
     private float nextRefreshTime;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Awake()
+    *
+    * Purpose: Resuelve referencias al cepillo y collider, y configura el filtro de contactos con triggers.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Awake()
     {
         if (brush == null)
@@ -34,6 +48,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         contactFilter.useLayerMask = false;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Update()
+    *
+    * Purpose: Refresca solapamientos por física y aplica cambios de zona con retardo de estabilidad.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Update()
     {
         if (!AreDirectionZonesEnabled())
@@ -48,16 +76,58 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         UpdatePendingZoneSwitch();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void OnTriggerEnter2D(Collider2D other)
+    *
+    * Purpose: Registra una zona de dirección cuando el cepillo entra en su collider trigger.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void OnTriggerEnter2D(Collider2D other)
     {
         TryRegisterZone(other);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void OnTriggerStay2D(Collider2D other)
+    *
+    * Purpose: Mantiene registradas las zonas mientras el cepillo permanece solapado con ellas.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void OnTriggerStay2D(Collider2D other)
     {
         TryRegisterZone(other);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void OnTriggerExit2D(Collider2D other)
+    *
+    * Purpose: Quita una zona del conjunto de solapamiento y reevalúa la mejor zona restante.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void OnTriggerExit2D(Collider2D other)
     {
         if (!AreDirectionZonesEnabled())
@@ -73,6 +143,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         ReevaluateBestZone(immediate: false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void TryRegisterZone(Collider2D other)
+    *
+    * Purpose: Añade una zona relevante al conjunto y solicita reevaluación si es nueva o no hay zona actual.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void TryRegisterZone(Collider2D other)
     {
         if (!AreDirectionZonesEnabled())
@@ -88,6 +172,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         ReevaluateBestZone(immediate: currentDirectionZone == null);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void RefreshFromPhysicsOverlap()
+    *
+    * Purpose: Reconstruye el conjunto de zonas solapadas consultando OverlapCollider como respaldo periódico.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void RefreshFromPhysicsOverlap()
     {
         if (brushCollider == null)
@@ -113,6 +211,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         ReevaluateBestZone(immediate: false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ReevaluateBestZone(bool immediate)
+    *
+    * Purpose: Selecciona la mejor zona solapada y programa o aplica el cambio de pose del cepillo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ReevaluateBestZone(bool immediate)
     {
         BrushDirectionZone best = SelectBestZone();
@@ -137,6 +249,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         pendingZoneTimer = 0f;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void UpdatePendingZoneSwitch()
+    *
+    * Purpose: Aplica la zona pendiente tras cumplir el retardo de estabilidad configurado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void UpdatePendingZoneSwitch()
     {
         if (pendingDirectionZone == currentDirectionZone)
@@ -149,6 +275,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         ApplyZone(pendingDirectionZone);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ApplyZone(BrushDirectionZone zone)
+    *
+    * Purpose: Fija la zona activa y delega en BrushController la rotación correspondiente.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ApplyZone(BrushDirectionZone zone)
     {
         currentDirectionZone = zone;
@@ -161,6 +301,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         brush.ApplyDirectionPose(zone.zoneType, zone.subZone);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private BrushDirectionZone SelectBestZone()
+    *
+    * Purpose: Elige la zona con mayor puntuación de solapamiento entre las registradas.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private BrushDirectionZone SelectBestZone()
     {
         BrushDirectionZone best = null;
@@ -182,6 +336,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         return best;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private float ScoreZone(BrushDirectionZone zone)
+    *
+    * Purpose: Calcula puntuación combinando muestras del cepillo dentro de la zona y prioridad de solapamiento.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private float ScoreZone(BrushDirectionZone zone)
     {
         Collider2D zoneCollider = zone.GetComponent<Collider2D>();
@@ -192,6 +360,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         return samplesInside * 100f + zone.overlapPriority;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private int CountBrushSamplesInside(Collider2D zoneCollider)
+    *
+    * Purpose: Cuenta puntos de muestreo del collider del cepillo que caen dentro del collider de la zona.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private int CountBrushSamplesInside(Collider2D zoneCollider)
     {
         Bounds bounds = brushCollider.bounds;
@@ -216,11 +398,39 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         return inside;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private static bool AreDirectionZonesEnabled()
+    *
+    * Purpose: Comprueba si el gestor de juego permite evaluar zonas de dirección en este momento.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private static bool AreDirectionZonesEnabled()
     {
         return BrushGameManager.Instance == null || BrushGameManager.Instance.AreDirectionZonesActive();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private static BrushDirectionZone GetDirectionZoneFromCollider(Collider2D other)
+    *
+    * Purpose: Obtiene el componente BrushDirectionZone del collider o de un padre en la jerarquía.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private static BrushDirectionZone GetDirectionZoneFromCollider(Collider2D other)
     {
         if (other == null)
@@ -233,6 +443,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         return other.GetComponentInParent<BrushDirectionZone>();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private static bool IsZoneRelevantForCurrentPhase(BrushDirectionZone zone)
+    *
+    * Purpose: Filtra zonas que no pertenecen al tipo de fase activo en BrushGameManager.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private static bool IsZoneRelevantForCurrentPhase(BrushDirectionZone zone)
     {
         if (BrushGameManager.Instance == null)
@@ -241,6 +465,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         return zone.zoneType == BrushGameManager.Instance.currentType;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void ClearCurrentZone()
+    *
+    * Purpose: Limpia el estado interno de solapamiento y zona activa de este detector.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void ClearCurrentZone()
     {
         overlappingZones.Clear();
@@ -249,6 +487,20 @@ public class BrushDirectionZoneDetector : MonoBehaviour
         pendingZoneTimer = 0f;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public static void ClearAllDetectors()
+    *
+    * Purpose: Reinicia todos los detectores de zona de dirección presentes en la escena.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public static void ClearAllDetectors()
     {
         BrushDirectionZoneDetector[] detectors = FindObjectsOfType<BrushDirectionZoneDetector>();

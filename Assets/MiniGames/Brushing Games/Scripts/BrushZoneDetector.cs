@@ -4,10 +4,25 @@ public class BrushZoneDetector : MonoBehaviour
 {
     public BrushZone currentZone;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void OnTriggerEnter2D(Collider2D other)
+    *
+    * Purpose: Registra la zona de cepillado cuando el collider del cepillo entra en un trigger con BrushZone.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void OnTriggerEnter2D(Collider2D other)
     {
         BrushZone zone = other.GetComponent<BrushZone>();
 
+        // Solo actualizar si el collider pertenece a una zona válida
         if (zone != null)
         {
             currentZone = zone;
@@ -15,10 +30,25 @@ public class BrushZoneDetector : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void OnTriggerExit2D(Collider2D other)
+    *
+    * Purpose: Limpia la zona activa cuando el cepillo sale del trigger de la zona que estaba registrada.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void OnTriggerExit2D(Collider2D other)
     {
         BrushZone zone = other.GetComponent<BrushZone>();
 
+        // Evitar borrar la zona si salimos de otro collider distinto
         if (zone != null && currentZone == zone)
         {
             currentZone = null;
@@ -26,6 +56,20 @@ public class BrushZoneDetector : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public bool IsCorrectZone()
+    *
+    * Purpose: Comprueba si la zona actual coincide con el tipo y lado que exige el BrushGameManager en esta fase.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public bool IsCorrectZone()
     {
         if (currentZone == null)
@@ -40,6 +84,7 @@ public class BrushZoneDetector : MonoBehaviour
             return false;
         }
 
+        // Comparar zona detectada con la instrucción activa del juego
         bool correct =
             currentZone.zoneType == BrushGameManager.Instance.currentType &&
             currentZone.zoneSide == BrushGameManager.Instance.currentSide;
