@@ -16,4 +16,12 @@ public class BrushDirectionZone : MonoBehaviour
 {
     public ZoneType zoneType;
     public BrushDirectionSubZone subZone;
+
+    [Tooltip("Si varias zonas se solapan, gana la de mayor prioridad. Frente suele ser más alto.")]
+    public int overlapPriority = 5;
+
+    private void Reset()
+    {
+        overlapPriority = subZone == BrushDirectionSubZone.Front ? 10 : 5;
+    }
 }
