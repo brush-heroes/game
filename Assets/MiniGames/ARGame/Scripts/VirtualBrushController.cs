@@ -92,6 +92,7 @@ public class VirtualBrushController : MonoBehaviour
                                               Time.deltaTime * positionSmoothSpeed);
         }
 
+
         // Movement detection — works for both manual and guided motion
         IsMoving   = Vector3.Distance(transform.position, _prevPosition) > movementThreshold;
         _prevPosition = transform.position;

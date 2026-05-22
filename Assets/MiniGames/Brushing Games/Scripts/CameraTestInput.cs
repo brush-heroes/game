@@ -3,6 +3,35 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: CameraTestInput.cs
+*
+* Purpose: Orquestador principal del minijuego Brushing: botón inicio, instrucciones, fases de cepillado, zoom laterales,
+*          lengua (etapas 1 y 2), finale del niño limpio/sucio y suscripciones a eventos de managers.
+*
+* Funciones públicas principales:
+*   - OnStartButtonPressed(): entrada del jugador.
+*   - Handlers: HandleRightSideCompleted, HandleLeftSideCompleted, HandleRight/LeftSequenceCompleted,
+*     HandleAllMinigamesCompleted, transiciones de cámara y corrutinas de finale.
+*   - ShowInstructionStartGame, BeginFirstChewingInstruction (privados, vía instructionPanel).
+*
+* Referenciado desde:
+*   - Escena BrushingGame: componente raíz del flujo; referencias en Inspector a managers y UI.
+*   - UI Button Start → OnStartButtonPressed.
+*   - BrushGameManager, StageTimer, TongueGameManager, TongueSwipeCleaningManager, InstructionPanelUI,
+*     CameraTransitionController, BrushController (campos públicos).
+*   - Tests/Editor/CameraTestInputTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class CameraTestInput : MonoBehaviour
 {
     public CameraTransitionController cameraController;
@@ -48,6 +77,20 @@ public class CameraTestInput : MonoBehaviour
     private Sprite ninoDirtySprite;
     private Vector3 ninoBaseLocalScale = Vector3.one;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Start()
+    *
+    * Purpose: Resuelve referencias, oculta UI inicial, suscribe eventos de flujo y enlaza el botón de inicio del minijuego.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Start()
     {
         ResolveStartButtonIfNeeded();
@@ -61,8 +104,6 @@ public class CameraTestInput : MonoBehaviour
 
         if (BrushGameManager.Instance != null)
         {
-            BrushGameManager.Instance.OutsideRightCompleted += HandleOutsideRightCompleted;
-            BrushGameManager.Instance.OutsideLeftCompleted += HandleOutsideLeftCompleted;
             BrushGameManager.Instance.RightSideCompleted += HandleRightSideCompleted;
             BrushGameManager.Instance.LeftSideCompleted += HandleLeftSideCompleted;
         }
@@ -91,12 +132,24 @@ public class CameraTestInput : MonoBehaviour
             startButton.onClick.AddListener(OnStartButtonPressed);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void OnDestroy()
+    *
+    * Purpose: Cancela todas las suscripciones y el listener del botón para evitar fugas al destruir el objeto.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void OnDestroy()
     {
         if (BrushGameManager.Instance != null)
         {
-            BrushGameManager.Instance.OutsideRightCompleted -= HandleOutsideRightCompleted;
-            BrushGameManager.Instance.OutsideLeftCompleted -= HandleOutsideLeftCompleted;
             BrushGameManager.Instance.RightSideCompleted -= HandleRightSideCompleted;
             BrushGameManager.Instance.LeftSideCompleted -= HandleLeftSideCompleted;
         }
@@ -117,6 +170,20 @@ public class CameraTestInput : MonoBehaviour
             startButton.onClick.RemoveListener(OnStartButtonPressed);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void OnStartButtonPressed()
+    *
+    * Purpose: Marca el juego como iniciado, oculta el botón de inicio y muestra las instrucciones iniciales de cepillado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void OnStartButtonPressed()
     {
         if (gameStarted)
@@ -129,6 +196,20 @@ public class CameraTestInput : MonoBehaviour
         ShowInstructionStartGame();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ShowInstructionStartGame()
+    *
+    * Purpose: Presenta el panel con las dos líneas de instrucción inicial o salta directo al cepillado masticatorio.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ShowInstructionStartGame()
     {
         if (instructionPanel == null)
@@ -143,6 +224,20 @@ public class CameraTestInput : MonoBehaviour
         );
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void BeginFirstChewingInstruction()
+    *
+    * Purpose: Activa vista normal, configura el cepillo y arranca la fase de masticación derecha en BrushGameManager.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void BeginFirstChewingInstruction()
     {
         cameraController.GoToNormalView();
@@ -161,6 +256,20 @@ public class CameraTestInput : MonoBehaviour
             BrushGameManager.Instance.StartFromChewingRight();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ResolveStartButtonIfNeeded()
+    *
+    * Purpose: Busca el botón StartButton por nombre en escena si no fue asignado en el inspector.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ResolveStartButtonIfNeeded()
     {
         if (startButton != null)
@@ -179,6 +288,20 @@ public class CameraTestInput : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ResolveFinaleReferencesIfNeeded()
+    *
+    * Purpose: Autoasigna TongueStage, renderer del niño y advierte si falta el sprite del niño limpio.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ResolveFinaleReferencesIfNeeded()
     {
         if (tongueStage == null)
@@ -203,6 +326,20 @@ public class CameraTestInput : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleRightSideCompleted()
+    *
+    * Purpose: Tras completar el lado derecho de cepillado, muestra instrucción del minijuego de bacterias y lanza zoom derecho.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleRightSideCompleted()
     {
         ShowInstructionOutsideRight(
@@ -210,45 +347,109 @@ public class CameraTestInput : MonoBehaviour
         );
     }
 
-    private void HandleOutsideRightCompleted()
-    {
-        if (brush != null)
-            brush.MirrorDirection();
-    }
-
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleLeftSideCompleted()
+    *
+    * Purpose: Tras completar cepillado izquierdo, inicia la secuencia de zoom lateral izquierdo con retardo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleLeftSideCompleted()
     {
         StartCoroutine(StartLeftWithDelay());
     }
 
-    private void HandleOutsideLeftCompleted()
-    {
-        if (brush != null)
-            brush.MirrorDirection();
-    }
-
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleRightSequenceCompleted()
+    *
+    * Purpose: Al terminar timer lateral derecho, vuelve a vista normal y reactiva zonas de dirección del cepillado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleRightSequenceCompleted()
     {
         ReturnToNormalView();
         if (brush != null)
             brush.RestoreSavedPose();
+
+        if (BrushGameManager.Instance != null)
+            BrushGameManager.Instance.ActivateZonesForCurrentPhase();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleLeftSequenceCompleted()
+    *
+    * Purpose: Al terminar timer lateral izquierdo, desactiva zonas y encadena instrucción + fase de lengua (una sola vez).
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleLeftSequenceCompleted()
     {
         if (tongueSequenceStarted)
             return;
 
+        if (BrushGameManager.Instance != null)
+            BrushGameManager.Instance.DeactivateAllZoneGroups();
+
         tongueSequenceStarted = true;
         StartCoroutine(ReturnThenShowTongueInstruction());
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ReturnToNormalView()
+    *
+    * Purpose: Restaura cámara y cepillo a modo normal (sin zoom) tras un minijuego lateral.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ReturnToNormalView()
     {
         cameraController.GoToNormalView();
         brush.SetZoomMode(false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private IEnumerator ReturnThenShowTongueInstruction()
+    *
+    * Purpose: Espera retorno a vista normal, muestra instrucciones de lengua y arranca mecánica de lengua al confirmar.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private IEnumerator ReturnThenShowTongueInstruction()
     {
         ReturnToNormalView();
@@ -276,8 +477,25 @@ public class CameraTestInput : MonoBehaviour
         yield return StartCoroutine(StartTongueWithDelay());
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ShowInstructionOutsideRight(Action onContinue)
+    *
+    * Purpose: Desactiva zonas de dirección y muestra instrucción del minijuego de bacterias antes del zoom derecho.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ShowInstructionOutsideRight(Action onContinue)
     {
+        if (BrushGameManager.Instance != null)
+            BrushGameManager.Instance.DeactivateAllZoneGroups();
+
         if (instructionPanel == null)
         {
             onContinue?.Invoke();
@@ -291,8 +509,25 @@ public class CameraTestInput : MonoBehaviour
         );
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private IEnumerator StartRightWithDelay()
+    *
+    * Purpose: Posiciona cepillo y cámara en zoom lateral derecho, activa zoom del cepillo e inicia timer derecho.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private IEnumerator StartRightWithDelay()
     {
+        if (BrushGameManager.Instance != null)
+            BrushGameManager.Instance.DeactivateAllZoneGroups();
+
         if (brush != null)
             brush.SetOutsideRightMinigamePose();
 
@@ -301,10 +536,7 @@ public class CameraTestInput : MonoBehaviour
         yield return new WaitForSeconds(1.1f);
 
         if (brush != null)
-        {
             brush.SetZoomMode(true);
-            brush.RefreshLateralPoseAfterZoom();
-        }
 
         if (stageTimer != null)
         {
@@ -312,8 +544,25 @@ public class CameraTestInput : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private IEnumerator StartLeftWithDelay()
+    *
+    * Purpose: Posiciona cepillo y cámara en zoom lateral izquierdo, activa zoom del cepillo e inicia timer izquierdo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private IEnumerator StartLeftWithDelay()
     {
+        if (BrushGameManager.Instance != null)
+            BrushGameManager.Instance.DeactivateAllZoneGroups();
+
         if (brush != null)
             brush.SetOutsideLeftMinigamePose();
 
@@ -322,10 +571,7 @@ public class CameraTestInput : MonoBehaviour
         yield return new WaitForSeconds(1.1f);
 
         if (brush != null)
-        {
             brush.SetZoomMode(true);
-            brush.RefreshLateralPoseAfterZoom();
-        }
 
         if (stageTimer != null)
         {
@@ -333,6 +579,20 @@ public class CameraTestInput : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private IEnumerator StartTongueWithDelay()
+    *
+    * Purpose: Enfoca la lengua y arranca pasadas de limpieza o el minijuego de toque según referencias disponibles.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private IEnumerator StartTongueWithDelay()
     {
         cameraController.GoToTongueZoomView();
@@ -352,6 +612,20 @@ public class CameraTestInput : MonoBehaviour
             tongueGameManager.StartTongueGame();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleTongueSwipeCompleted()
+    *
+    * Purpose: Tras las pasadas en lengua, limpia suciedad spawneada y pasa al minijuego de toque de bacterias/higiene.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleTongueSwipeCompleted()
     {
         if (tongueSwipeCleaningManager != null)
@@ -364,6 +638,20 @@ public class CameraTestInput : MonoBehaviour
             tongueGameManager.StartTongueGame();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleAllMinigamesCompleted()
+    *
+    * Purpose: Evita doble ejecución y lanza la secuencia de cierre del juego completo (finale del niño).
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleAllMinigamesCompleted()
     {
         if (gameFinished)
@@ -373,6 +661,20 @@ public class CameraTestInput : MonoBehaviour
         StartCoroutine(FinishGameSequence());
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private IEnumerator FinishGameSequence()
+    *
+    * Purpose: Oculta elementos de juego, detiene timer, prepara niño final y anima zoom out con revelado del personaje.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private IEnumerator FinishGameSequence()
     {
         if (instructionPanel != null)
@@ -410,16 +712,28 @@ public class CameraTestInput : MonoBehaviour
         ApplyFinaleChildReveal(1f);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void PrepareFinalChildHidden()
+    *
+    * Purpose: Elige sprite sucio o limpio según puntaje, activa al niño y lo deja invisible (progreso 0) antes del zoom out.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void PrepareFinalChildHidden()
     {
         if (ninoSucio == null)
             return;
 
-        int score = BrushingScoreManager.Instance != null
-            ? BrushingScoreManager.Instance.CurrentScore
-            : 0;
-
-        bool showCleanChild = score > cleanChildScoreThreshold;
+        bool showCleanChild = BrushingScoreManager.Instance != null
+            ? BrushingScoreManager.Instance.HasMetSuccessScore()
+            : false;
 
         if (ninoRenderer != null)
         {
@@ -433,6 +747,20 @@ public class CameraTestInput : MonoBehaviour
         ApplyFinaleChildReveal(0f);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ApplyFinaleChildReveal(float progress)
+    *
+    * Purpose: Interpola escala y alpha del niño según progreso 0–1 sincronizado con la transición de cámara final.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ApplyFinaleChildReveal(float progress)
     {
         if (ninoSucio == null)
@@ -451,3 +779,4 @@ public class CameraTestInput : MonoBehaviour
     }
 
 }
+

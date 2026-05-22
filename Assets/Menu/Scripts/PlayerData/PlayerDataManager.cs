@@ -94,7 +94,14 @@ public class PlayerDataManager : MonoBehaviour
     {
         try
         {
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+#endif
             File.WriteAllText(FilePath, JsonUtility.ToJson(_data, true));
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            sw.Stop();
+            PerformanceMonitor.ReportSaveTime((float)sw.Elapsed.TotalMilliseconds);
+#endif
         }
         catch (Exception e)
         {

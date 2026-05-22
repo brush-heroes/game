@@ -2,6 +2,7 @@
     "name": "BrushHeroes.Menu",
     "rootNamespace": "",
     "references": [
+        "BrushHeroes.Core",
         "BrushHeroes.PlayerData",
         "BrushHeroes.ARGame",
         "Unity.TextMeshPro"

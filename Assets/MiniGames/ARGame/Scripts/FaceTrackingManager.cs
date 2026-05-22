@@ -14,6 +14,12 @@ public class FaceTrackingManager : MonoBehaviour
 
     public bool IsFaceTracked { get; private set; }
 
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+    float _arSessionStartTime;
+    bool  _arInitReported;
+    float _lastFacesChangedTime;
+#endif
+
     /// <summary>Fired when at least one face transitions from untracked → tracked.</summary>
     public event Action OnFaceDetected;
 
@@ -28,6 +34,11 @@ public class FaceTrackingManager : MonoBehaviour
     void OnEnable()
     {
         _faceManager.facesChanged += HandleFacesChanged;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        _arSessionStartTime  = Time.realtimeSinceStartup;
+        _arInitReported      = false;
+        _lastFacesChangedTime = 0f;
+#endif
     }
 
     void OnDisable()
@@ -52,9 +63,26 @@ public class FaceTrackingManager : MonoBehaviour
         bool prev = IsFaceTracked;
         IsFaceTracked = hasTracked;
 
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        if (hasTracked)
+        {
+            float now = Time.realtimeSinceStartup;
+            if (_lastFacesChangedTime > 0f)
+                PerformanceMonitor.ReportARTrackingInterval((now - _lastFacesChangedTime) * 1000f);
+            _lastFacesChangedTime = now;
+        }
+#endif
+
         if (!prev && hasTracked)
         {
             Debug.Log("[FaceTrackingManager] Face detected.");
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+            if (!_arInitReported)
+            {
+                _arInitReported = true;
+                PerformanceMonitor.ReportARInitTime((Time.realtimeSinceStartup - _arSessionStartTime) * 1000f);
+            }
+#endif
             OnFaceDetected?.Invoke();
         }
         else if (prev && !hasTracked)
