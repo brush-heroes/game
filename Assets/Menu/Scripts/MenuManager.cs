@@ -37,6 +37,7 @@ public class MenuManager : MonoBehaviour
 
     void Start()
     {
+        Application.targetFrameRate = 60;
         Screen.orientation = ScreenOrientation.Portrait;
 
         if (PlayerDataManager.Instance == null)
@@ -57,6 +58,9 @@ public class MenuManager : MonoBehaviour
         Canvas.ForceUpdateCanvases();
         var rt = GetComponent<RectTransform>();
         if (rt != null) LayoutRebuilder.ForceRebuildLayoutImmediate(rt);
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+        PerformanceMonitor.ReportStartupComplete();
+#endif
     }
 
     void SetupVideo()

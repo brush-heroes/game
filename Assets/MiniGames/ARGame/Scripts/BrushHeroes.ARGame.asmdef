@@ -2,6 +2,7 @@
     "name": "BrushHeroes.ARGame",
     "rootNamespace": "",
     "references": [
+        "BrushHeroes.Core",
         "Unity.TextMeshPro",
         "Unity.XR.ARFoundation",
         "Unity.XR.ARSubsystems",
