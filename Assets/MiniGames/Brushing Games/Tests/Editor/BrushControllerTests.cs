@@ -100,5 +100,15 @@ namespace BrushHeroes.BrushingGames.Tests
             Assert.AreEqual(expectedZ, _go.transform.rotation.eulerAngles.z, 0.5f);
             Assert.Greater(_go.transform.localScale.x, 0f);
         }
+
+        // UNIT-BRUSH-03g: Chewing Front aplica rotación horizontal
+        [Test]
+        public void ApplyDirectionPose_ChewingFront_UsaEulerHorizontal()
+        {
+            _ctrl.ApplyDirectionPose(ZoneType.Chewing, BrushDirectionSubZone.Front);
+
+            var expectedZ = Quaternion.Euler(_ctrl.frontHorizontalRotationEuler).eulerAngles.z;
+            Assert.AreEqual(expectedZ, _go.transform.rotation.eulerAngles.z, 0.5f);
+        }
     }
 }
