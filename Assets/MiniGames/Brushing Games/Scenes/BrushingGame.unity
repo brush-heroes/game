@@ -276,7 +276,7 @@ MonoBehaviour:
   itemsContainer: {fileID: 1446100840}
   messageText: {fileID: 0}
   spawnPadding: 0.3
-  idleTimeoutSeconds: 2
+  idleTimeoutSeconds: 1
   blinkDuration: 1.5
   blinkInterval: 0.12
 --- !u!1 &39485458
@@ -1565,7 +1565,7 @@ MonoBehaviour:
   tongueStage2GoodPenaltyPoints: 10
   tongueStage2IdlePenaltyPoints: 50
   tongueStage2IdlePenaltyAllHygieneLostPoints: 100
-  successScoreThreshold: 1300
+  successScoreThreshold: 1200
   feedbackTextTMP: {fileID: 832309592}
   feedbackTextLegacy: {fileID: 0}
   feedbackDuration: 0.7
@@ -3739,7 +3739,7 @@ MonoBehaviour:
   ninoSucio: {fileID: 86625498}
   tongueStage: {fileID: 1422906942}
   ninoCleanSprite: {fileID: 21300000, guid: 9bc237de9b70c6f45a296705a2666a25, type: 3}
-  cleanChildScoreThreshold: 1300
+  cleanChildScoreThreshold: 1200
   startInstructionLine1: Usa el cepillo para limpiar la suciedad que se ve encima
     de los dientes.
   startInstructionLine2: Limpia en el sentido de las flechas, siguiendo la forma
@@ -13771,8 +13771,8 @@ MonoBehaviour:
   timerUI: {fileID: 39485458}
   currentSide: 0
   isOutsidePhase: 1
-  transitionDelay: 2
-  stageDuration: 15
+  transitionDelay: 1
+  stageDuration: 10
   outsideStageRight: {fileID: 1761635829}
   insideStageRight: {fileID: 223122529}
   outsideSpawnerRight: {fileID: 354523899}
@@ -13809,7 +13809,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bc48457b52981c4eb03a90547565146, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetDirt: {fileID: 0}
 --- !u!114 &1659306009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13822,7 +13821,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7e4f2a18c9d4e6f8a1b2c3d4e5f6078, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  pointsRequired: 80
+  pointsRequired: 60
   outsideRight:
     teethRenderer: {fileID: 557632447}
     dirtySprite: {fileID: 21300000, guid: 82cb52df0bc796a49949a5e099e38a9f, type: 3}
