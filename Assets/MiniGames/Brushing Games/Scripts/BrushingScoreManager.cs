@@ -16,6 +16,11 @@ public class BrushingScoreManager : MonoBehaviour
     [SerializeField] private int tongueStage1DirtPoints = 20;
     [SerializeField] private int tongueStage2BadBacteriaPoints = 15;
     [SerializeField] private int tongueStage2GoodPenaltyPoints = 10;
+    [SerializeField] private int tongueStage2IdlePenaltyPoints = 50;
+    [SerializeField] private int tongueStage2IdlePenaltyAllHygieneLostPoints = 100;
+
+    [Header("Umbral de éxito (niño limpio / mensaje final)")]
+    [SerializeField] private int successScoreThreshold = 1400;
 
     [Header("Optional Feedback")]
     [SerializeField] private TMP_Text feedbackTextTMP;
@@ -33,6 +38,11 @@ public class BrushingScoreManager : MonoBehaviour
     private bool feedbackPositionsCached;
 
     public int CurrentScore => currentScore;
+
+    public bool HasMetSuccessScore()
+    {
+        return currentScore > successScoreThreshold;
+    }
 
     private void Awake()
     {
@@ -99,6 +109,15 @@ public class BrushingScoreManager : MonoBehaviour
     public void ApplyPenaltyForTongueStage2GoodItem()
     {
         RemovePoints(tongueStage2GoodPenaltyPoints);
+    }
+
+    public void ApplyPenaltyForTongueStage2IdleTimeout(bool allHygieneLost)
+    {
+        int amount = allHygieneLost
+            ? tongueStage2IdlePenaltyAllHygieneLostPoints
+            : tongueStage2IdlePenaltyPoints;
+
+        RemovePoints(amount);
     }
 
     private bool IsOutsideTimerRunning()

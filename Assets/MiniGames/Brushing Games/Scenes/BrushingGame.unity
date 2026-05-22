@@ -275,6 +275,9 @@ MonoBehaviour:
   itemsContainer: {fileID: 1446100840}
   messageText: {fileID: 0}
   spawnPadding: 0.3
+  idleTimeoutSeconds: 4
+  blinkDuration: 1.5
+  blinkInterval: 0.12
 --- !u!1 &39485458
 GameObject:
   m_ObjectHideFlags: 0
@@ -1558,6 +1561,9 @@ MonoBehaviour:
   tongueStage1DirtPoints: 20
   tongueStage2BadBacteriaPoints: 15
   tongueStage2GoodPenaltyPoints: 10
+  tongueStage2IdlePenaltyPoints: 50
+  tongueStage2IdlePenaltyAllHygieneLostPoints: 100
+  successScoreThreshold: 1300
   feedbackTextTMP: {fileID: 832309592}
   feedbackTextLegacy: {fileID: 0}
   feedbackDuration: 0.7
@@ -2681,8 +2687,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.38}
   m_AnchorMax: {x: 0.5, y: 0.38}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 560, y: 140}
+  m_AnchoredPosition: {x: 0, y: -100}
+  m_SizeDelta: {x: 500, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &271718931
 MonoBehaviour:
@@ -3728,7 +3734,7 @@ MonoBehaviour:
   ninoSucio: {fileID: 86625498}
   tongueStage: {fileID: 1422906942}
   ninoCleanSprite: {fileID: 21300000, guid: 9bc237de9b70c6f45a296705a2666a25, type: 3}
-  cleanChildScoreThreshold: 1400
+  cleanChildScoreThreshold: 1300
   startInstructionLine1: Usa el cepillo para limpiar la suciedad que se ve encima
     de los dientes.
   startInstructionLine2: Limpia en el sentido de las flechas, siguiendo la forma
@@ -11047,6 +11053,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   endScreenPanel: {fileID: 971848897}
+  endTitleTMP: {fileID: 706452516}
+  endTitleLegacy: {fileID: 0}
+  successTitleMessage: "\xA1Buen trabajo!"
+  retryTitleMessage: "\xA1Vuelve a intentarlo!"
 --- !u!1 &1318985822
 GameObject:
   m_ObjectHideFlags: 0
