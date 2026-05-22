@@ -55,5 +55,26 @@ namespace BrushHeroes.BrushingGames.Tests
 
             Assert.IsTrue(won, "TongueGameWon debe dispararse al invocar WinTongueGame");
         }
+
+        // UNIT-BRUSH-14d: hygieneAmount por defecto es 5
+        [Test]
+        public void HygieneAmount_PorDefecto_Es5()
+        {
+            Assert.AreEqual(5, _mgr.hygieneAmount);
+        }
+
+        // UNIT-BRUSH-14e: idleTimeoutSeconds por defecto es 8
+        [Test]
+        public void IdleTimeoutSeconds_PorDefecto_Es8()
+        {
+            Assert.AreEqual(8f, _mgr.idleTimeoutSeconds, 0.001f);
+        }
+
+        // UNIT-BRUSH-14f: blinkDuration por defecto es 1.5
+        [Test]
+        public void BlinkDuration_PorDefecto_Es1_5()
+        {
+            Assert.AreEqual(1.5f, _mgr.blinkDuration, 0.001f);
+        }
     }
 }
