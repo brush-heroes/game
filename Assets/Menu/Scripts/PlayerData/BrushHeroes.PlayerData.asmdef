@@ -1,7 +1,9 @@
 {
     "name": "BrushHeroes.PlayerData",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "BrushHeroes.Core"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
