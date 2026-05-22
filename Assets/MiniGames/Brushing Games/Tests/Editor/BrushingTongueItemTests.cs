@@ -35,37 +35,37 @@ namespace BrushHeroes.BrushingGames.Tests
         [Test]
         public void Select_IsDirtTrue_LlamaRemoveDirt()
         {
-            // Inyectar manager via Init() (método público)
             _item.Init(null, _manager);
             _item.isDirt = true;
 
-            // Obtener FieldInfo fresco en el test (evita problema de static readonly null)
             var remainingField = typeof(TongueGameManager)
                 .GetField("remainingDirt", BindingFlags.NonPublic | BindingFlags.Instance);
+            var gameActiveField = typeof(TongueGameManager)
+                .GetField("gameActive", BindingFlags.NonPublic | BindingFlags.Instance);
 
-            if (remainingField == null)
-            {
-                // Si la reflexión no está disponible, verificar solo que Select no lanza
-                Assert.DoesNotThrow(() => _item.Select());
-                _itemGo = null;
-                return;
-            }
+            Assert.IsNotNull(remainingField);
+            Assert.IsNotNull(gameActiveField);
+
+            gameActiveField.SetValue(_manager, true);
+            remainingField.SetValue(_manager, 3);
 
             int antes = (int)remainingField.GetValue(_manager);
 
-            // RemoveDirt llama Destroy() que no está permitido en Edit Mode.
-            // Indicar al runner que ese error es esperado para que no falle el test.
             LogAssert.Expect(LogType.Error,
                 new Regex("Destroy may not be called from edit mode"));
 
-            _item.Select(); // → RemoveDirt → remainingDirt--
+            _item.Select();
 
             int despues = (int)remainingField.GetValue(_manager);
 
             Assert.Less(despues, antes,
                 "Select(isDirt=true) debe llamar RemoveDirt y decrementar remainingDirt");
 
-            _itemGo = null; // Destroy() en Edit Mode puede ser inmediato
+            if (_itemGo != null)
+            {
+                Object.DestroyImmediate(_itemGo);
+                _itemGo = null;
+            }
         }
 
         // UNIT-BRUSH-16b: isDirt=false → Select() llama ClickedHygieneItem (NO decrementa remainingDirt)
