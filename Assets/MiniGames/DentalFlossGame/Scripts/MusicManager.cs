@@ -2,28 +2,11 @@ using UnityEngine;
 
 public class MusicManager : MonoBehaviour
 {
-    public static MusicManager Instance;
     private AudioSource audioSource;
-
-    void Awake()
-    {
-        // Singleton para que solo exista una instancia
-        if (Instance == null)
-        {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
-        }
-        else
-        {
-            Destroy(gameObject);
-            return;
-        }
-
-        audioSource = GetComponent<AudioSource>();
-    }
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         if (audioSource != null && !audioSource.isPlaying)
         {
             audioSource.Play();
