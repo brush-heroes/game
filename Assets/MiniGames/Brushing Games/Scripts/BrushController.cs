@@ -41,18 +41,60 @@ public class BrushController : MonoBehaviour
     private bool hasSavedPose;
     private bool followEnabled = true;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void SetZoomMode(bool isZoom)
+    *
+    * Purpose: Alterna entre escala normal y de zoom manteniendo el espejo horizontal del cepillo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void SetZoomMode(bool isZoom)
     {
         isZoomMode = isZoom;
         ApplyScaleWithDirection(isZoom ? zoomScale : normalScale);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void MirrorDirection()
+    *
+    * Purpose: Invierte el signo horizontal del cepillo para reflejar la dirección de cepillado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void MirrorDirection()
     {
         directionSign *= -1;
         ApplyScaleWithDirection(isZoomMode ? zoomScale : normalScale);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void SetStartPose()
+    *
+    * Purpose: Restablece rotación y espejo iniciales al comenzar el minijuego de cepillado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void SetStartPose()
     {
         orientationMode = OrientationMode.Default;
@@ -61,6 +103,20 @@ public class BrushController : MonoBehaviour
         ApplyScaleWithDirection(isZoomMode ? zoomScale : normalScale);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void ApplyDirectionPose(ZoneType zoneType, BrushDirectionSubZone subZone)
+    *
+    * Purpose: Aplica rotación y espejo según la zona y sub-zona de dirección detectada bajo el cepillo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void ApplyDirectionPose(ZoneType zoneType, BrushDirectionSubZone subZone)
     {
         bool reversed;
@@ -82,24 +138,79 @@ public class BrushController : MonoBehaviour
         ApplyScaleWithDirection(isZoomMode ? zoomScale : normalScale);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void SetOutsideRightMinigamePose()
+    *
+    * Purpose: Guarda la pose actual y fija orientación lateral derecha para el minijuego de círculos Outside.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void SetOutsideRightMinigamePose()
     {
         SavePoseIfNeeded();
         ApplyOutsideRightLateralPose();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void SetOutsideLeftMinigamePose()
+    *
+    * Purpose: Guarda la pose actual y fija orientación lateral izquierda para el minijuego de círculos Outside.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void SetOutsideLeftMinigamePose()
     {
         SavePoseIfNeeded();
         ApplyOutsideLeftLateralPose();
     }
 
-    /// <summary>Solo re-aplica escala tras zoom; la rotación lateral ya está fijada.</summary>
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void RefreshLateralPoseAfterZoom()
+    *
+    * Purpose: Re-aplica solo la escala tras cambiar zoom; la rotación lateral ya está fijada.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void RefreshLateralPoseAfterZoom()
     {
         ApplyScaleWithDirection(isZoomMode ? zoomScale : normalScale);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void RestoreSavedPose()
+    *
+    * Purpose: Restaura rotación, escala y modo de orientación guardados antes del minijuego lateral.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void RestoreSavedPose()
     {
         if (!hasSavedPose)
@@ -112,11 +223,39 @@ public class BrushController : MonoBehaviour
         hasSavedPose = false;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void SetFollowEnabled(bool enabled)
+    *
+    * Purpose: Activa o desactiva el seguimiento del cepillo al puntero en pantalla.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void SetFollowEnabled(bool enabled)
     {
         followEnabled = enabled;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private bool IsSameDirectionPose(ZoneType zoneType, BrushDirectionSubZone subZone, Quaternion targetRotation, int targetSign)
+    *
+    * Purpose: Evita reaplicar rotación si la zona, sub-zona, ángulo y espejo ya coinciden con la pose actual.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private bool IsSameDirectionPose(
         ZoneType zoneType,
         BrushDirectionSubZone subZone,
@@ -135,6 +274,20 @@ public class BrushController : MonoBehaviour
         return Mathf.Sign(transform.localScale.x) == Mathf.Sign(targetSign);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private Vector3 ResolveDirectionEuler(ZoneType zoneType, BrushDirectionSubZone subZone, out bool reversed)
+    *
+    * Purpose: Calcula los ángulos Euler y si el cepillo debe espejarse según tipo de zona y sub-zona.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private Vector3 ResolveDirectionEuler(
         ZoneType zoneType,
         BrushDirectionSubZone subZone,
@@ -176,6 +329,20 @@ public class BrushController : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void SavePoseIfNeeded()
+    *
+    * Purpose: Almacena la pose actual una sola vez antes de entrar a poses de minijuego lateral.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void SavePoseIfNeeded()
     {
         if (hasSavedPose)
@@ -188,6 +355,20 @@ public class BrushController : MonoBehaviour
         hasSavedPose = true;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ApplyOutsideRightLateralPose()
+    *
+    * Purpose: Fija rotación espejada y escala para el minijuego lateral del lado derecho Outside.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ApplyOutsideRightLateralPose()
     {
         orientationMode = OrientationMode.OutsideRightLateral;
@@ -196,6 +377,20 @@ public class BrushController : MonoBehaviour
         ApplyScaleWithDirection(isZoomMode ? zoomScale : normalScale);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ApplyOutsideLeftLateralPose()
+    *
+    * Purpose: Fija rotación espejada y escala para el minijuego lateral del lado izquierdo Outside.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ApplyOutsideLeftLateralPose()
     {
         orientationMode = OrientationMode.OutsideLeftLateral;
@@ -204,11 +399,39 @@ public class BrushController : MonoBehaviour
         ApplyScaleWithDirection(isZoomMode ? zoomScale : normalScale);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private static Vector3 MirrorEulerHorizontal(Vector3 euler)
+    *
+    * Purpose: Invierte el eje Z de Euler para reflejar la orientación en el lado opuesto de la boca.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private static Vector3 MirrorEulerHorizontal(Vector3 euler)
     {
         return new Vector3(euler.x, euler.y, -euler.z);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ApplyScaleWithDirection(Vector3 baseScale)
+    *
+    * Purpose: Aplica escala absoluta en X multiplicada por el signo de dirección actual del cepillo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ApplyScaleWithDirection(Vector3 baseScale)
     {
         transform.localScale = new Vector3(
@@ -217,6 +440,20 @@ public class BrushController : MonoBehaviour
             baseScale.z);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void Update()
+    *
+    * Purpose: Mueve el cepillo siguiendo el puntero proyectado sobre el plano Z=0 de la cámara principal.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void Update()
     {
         if (!followEnabled)
@@ -238,6 +475,20 @@ public class BrushController : MonoBehaviour
         transform.position = new Vector3(worldPos.x, worldPos.y, 0f);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private bool TryGetPointerScreenPosition(out Vector2 position)
+    *
+    * Purpose: Obtiene la posición en pantalla del primer toque o del ratón si está disponible.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private bool TryGetPointerScreenPosition(out Vector2 position)
     {
         if (Input.touchCount > 0)

@@ -15,6 +15,20 @@ public class BrushEndScreen : MonoBehaviour
 
     private TongueGameManager tongueGameManager;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Start()
+    *
+    * Purpose: Oculta el panel final, resuelve referencias de título y se suscribe al evento de victoria del minijuego de lengua.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Start()
     {
         if (endScreenPanel != null)
@@ -27,12 +41,40 @@ public class BrushEndScreen : MonoBehaviour
             tongueGameManager.TongueGameWon += ShowEndScreen;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void OnDestroy()
+    *
+    * Purpose: Cancela la suscripción al evento de victoria para evitar referencias huérfanas al destruir el objeto.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void OnDestroy()
     {
         if (tongueGameManager != null)
             tongueGameManager.TongueGameWon -= ShowEndScreen;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ShowEndScreen()
+    *
+    * Purpose: Muestra el panel de fin de partida con el mensaje según el puntaje acumulado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ShowEndScreen()
     {
         ApplyEndTitleMessage();
@@ -41,6 +83,20 @@ public class BrushEndScreen : MonoBehaviour
             endScreenPanel.SetActive(true);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ApplyEndTitleMessage()
+    *
+    * Purpose: Elige y asigna el título de éxito o reintento según si se superó el umbral en BrushingScoreManager.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ApplyEndTitleMessage()
     {
         bool success = BrushingScoreManager.Instance != null
@@ -54,6 +110,20 @@ public class BrushEndScreen : MonoBehaviour
             endTitleLegacy.text = message;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ResolveTitleReferenceIfNeeded()
+    *
+    * Purpose: Busca el componente de texto del título dentro del panel si no fue asignado en el inspector.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ResolveTitleReferenceIfNeeded()
     {
         if (endTitleTMP != null || endTitleLegacy != null || endScreenPanel == null)
@@ -68,6 +138,20 @@ public class BrushEndScreen : MonoBehaviour
             endTitleLegacy = title.GetComponent<Text>();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void GoToMenu()
+    *
+    * Purpose: Carga la escena del menú principal al pulsar el botón de salida.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void GoToMenu()
     {
         SceneManager.LoadScene("MenuScene");

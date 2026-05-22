@@ -48,6 +48,20 @@ public class TongueGameManager : MonoBehaviour
 
     private readonly List<GameObject> spawnedItems = new List<GameObject>();
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Update()
+    *
+    * Purpose: Durante el minijuego activo, acumula inactividad, lanza aviso por timeout y procesa toques del jugador.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Update()
     {
         if (!gameActive)
@@ -64,6 +78,20 @@ public class TongueGameManager : MonoBehaviour
         HandleInput();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void StartTongueGame()
+    *
+    * Purpose: Reinicia estado, spawnea suciedad e ítems de higiene y activa el minijuego de toque en la lengua.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void StartTongueGame()
     {
         ClearItems();
@@ -81,6 +109,20 @@ public class TongueGameManager : MonoBehaviour
         SpawnItems(hygienePrefabs, hygieneAmount, false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void SpawnItems(GameObject[] prefabs, int amount, bool isDirt)
+    *
+    * Purpose: Instancia prefabs aleatorios dentro de la lengua e inicializa cada BrushingTongueItem con tipo y manager.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void SpawnItems(GameObject[] prefabs, int amount, bool isDirt)
     {
         if (prefabs == null || prefabs.Length == 0)
@@ -109,6 +151,20 @@ public class TongueGameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private Vector2 GetRandomPositionInsideTongue()
+    *
+    * Purpose: Genera una posición aleatoria dentro del collider de lengua con padding y reintentos de solapamiento.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private Vector2 GetRandomPositionInsideTongue()
     {
         Bounds bounds = tongueBounds.bounds;
@@ -129,6 +185,20 @@ public class TongueGameManager : MonoBehaviour
         return randomPoint;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void HandleInput()
+    *
+    * Purpose: Convierte toque o clic del ratón a coordenadas de mundo y delega la selección de ítem bajo el puntero.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void HandleInput()
     {
         if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
@@ -145,6 +215,20 @@ public class TongueGameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void TrySelectItem(Vector2 worldPosition)
+    *
+    * Purpose: Detecta collider bajo el puntero e invoca Select en el BrushingTongueItem si existe.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void TrySelectItem(Vector2 worldPosition)
     {
         Collider2D hit = Physics2D.OverlapPoint(worldPosition);
@@ -158,6 +242,20 @@ public class TongueGameManager : MonoBehaviour
             item.Select();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void RemoveDirt(BrushingTongueItem item)
+    *
+    * Purpose: Elimina suciedad tocada, suma puntos de bacteria mala y verifica victoria; cancela aviso si era el ítem advertido.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void RemoveDirt(BrushingTongueItem item)
     {
         if (!gameActive || item == null)
@@ -178,6 +276,20 @@ public class TongueGameManager : MonoBehaviour
             WinTongueGame();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void ClickedHygieneItem(BrushingTongueItem item)
+    *
+    * Purpose: Aplica penalización al tocar un ítem de higiene buena durante la fase 2 de lengua.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void ClickedHygieneItem(BrushingTongueItem item)
     {
         if (!gameActive || item == null)
@@ -187,6 +299,20 @@ public class TongueGameManager : MonoBehaviour
             BrushingScoreManager.Instance.ApplyPenaltyForTongueStage2GoodItem();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private IEnumerator CoIdleWarningThenPenalty()
+    *
+    * Purpose: Parpadea suciedad e higiene elegidas; si no se limpia a tiempo, penaliza y elimina ítems del tablero.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private IEnumerator CoIdleWarningThenPenalty()
     {
         isIdleWarningActive = true;
@@ -250,6 +376,20 @@ public class TongueGameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void CancelIdleWarning()
+    *
+    * Purpose: Cancela el aviso de inactividad si el jugador eliminó la suciedad advertida a tiempo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void CancelIdleWarning()
     {
         StopWarningVisuals(pendingWarningDirt);
@@ -258,11 +398,39 @@ public class TongueGameManager : MonoBehaviour
         ResetIdleTimer();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void EndIdleWarningSequence()
+    *
+    * Purpose: Limpia referencias del aviso sin detener corrutinas ya finalizadas (bloque finally).
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void EndIdleWarningSequence()
     {
         ClearIdleWarningState(stopRunningCoroutine: false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ClearIdleWarningState(bool stopRunningCoroutine)
+    *
+    * Purpose: Resetea estado de aviso por inactividad y libera ítems de higiene marcados como ocupados.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ClearIdleWarningState(bool stopRunningCoroutine)
     {
         if (stopRunningCoroutine && idleWarningCoroutine != null)
@@ -275,6 +443,20 @@ public class TongueGameManager : MonoBehaviour
         ReleaseAllHygieneBusyState();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private static void StopWarningVisuals(BrushingTongueItem item)
+    *
+    * Purpose: Detiene parpadeo y desbloquea un ítem tras penalización o cancelación de aviso.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private static void StopWarningVisuals(BrushingTongueItem item)
     {
         if (!IsItemAlive(item))
@@ -284,11 +466,39 @@ public class TongueGameManager : MonoBehaviour
         item.SetBusy(false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private static bool IsItemAlive(BrushingTongueItem item)
+    *
+    * Purpose: Comprueba que la referencia al ítem y su GameObject sigan válidos en escena.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private static bool IsItemAlive(BrushingTongueItem item)
     {
         return item != null && item.gameObject != null;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ReleaseAllHygieneBusyState()
+    *
+    * Purpose: Quita el flag busy de todos los ítems de higiene tras cerrar un ciclo de aviso.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ReleaseAllHygieneBusyState()
     {
         for (int i = 0; i < spawnedItems.Count; i++)
@@ -303,16 +513,58 @@ public class TongueGameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private BrushingTongueItem PickRandomDirt()
+    *
+    * Purpose: Elige aleatoriamente una suciedad interactuable del tablero para el aviso de inactividad.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private BrushingTongueItem PickRandomDirt()
     {
         return PickRandomItem(true, requireCanInteract: true);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private BrushingTongueItem PickRandomHygiene()
+    *
+    * Purpose: Elige aleatoriamente un ítem de higiene del tablero para acompañar el aviso visual.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private BrushingTongueItem PickRandomHygiene()
     {
         return PickRandomItem(false, requireCanInteract: false);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private BrushingTongueItem PickRandomItem(bool wantDirt, bool requireCanInteract)
+    *
+    * Purpose: Construye lista de candidatos por tipo y devuelve uno al azar según filtros de interacción.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private BrushingTongueItem PickRandomItem(bool wantDirt, bool requireCanInteract)
     {
         List<BrushingTongueItem> candidates = new List<BrushingTongueItem>();
@@ -339,6 +591,20 @@ public class TongueGameManager : MonoBehaviour
         return candidates[Random.Range(0, candidates.Count)];
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private int CountHygieneOnBoard()
+    *
+    * Purpose: Cuenta cuántos ítems de higiene siguen activos en el tablero (para decidir penalización total).
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private int CountHygieneOnBoard()
     {
         int count = 0;
@@ -357,6 +623,20 @@ public class TongueGameManager : MonoBehaviour
         return count;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void RemoveItemFromPlay(GameObject item)
+    *
+    * Purpose: Quita el GameObject de la lista de spawn y lo destruye en escena.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void RemoveItemFromPlay(GameObject item)
     {
         if (item == null)
@@ -366,11 +646,39 @@ public class TongueGameManager : MonoBehaviour
         Destroy(item);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ResetIdleTimer()
+    *
+    * Purpose: Reinicia el contador de inactividad tras una acción válida del jugador.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ResetIdleTimer()
     {
         idleTimer = 0f;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void WinTongueGame()
+    *
+    * Purpose: Finaliza el minijuego de lengua, oculta mensajes y dispara eventos de victoria y flujo completo.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void WinTongueGame()
     {
         gameActive = false;
@@ -388,6 +696,20 @@ public class TongueGameManager : MonoBehaviour
         TongueGameCompleted?.Invoke();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void ClearItems()
+    *
+    * Purpose: Destruye todos los ítems spawneados y limpia estado de aviso al reiniciar o cerrar el juego.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void ClearItems()
     {
         ClearIdleWarningState(stopRunningCoroutine: true);

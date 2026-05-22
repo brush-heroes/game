@@ -34,11 +34,39 @@ public class BrushGameManager : MonoBehaviour
 
     private bool directionZonesActive;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Awake()
+    *
+    * Purpose: Registra la instancia singleton del gestor de fases de cepillado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Awake()
     {
         Instance = this;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Start()
+    *
+    * Purpose: Inicia automáticamente la secuencia desde Chewing Right si autoStart está habilitado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Start()
     {
         if (autoStart)
@@ -48,6 +76,20 @@ public class BrushGameManager : MonoBehaviour
     [Tooltip("Si está desactivado, el minijuego no inicia hasta que alguien llame StartFromChewingRight().")]
     public bool autoStart = true;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void StartFromChewingRight()
+    *
+    * Purpose: Reinicia progreso y activa solo el grupo de suciedad y zonas de la fase Chewing lado derecho.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void StartFromChewingRight()
     {
         currentType = ZoneType.Chewing;
@@ -63,12 +105,39 @@ public class BrushGameManager : MonoBehaviour
         ActivateZonesForCurrentPhase();
     }
 
-    /// <summary>Apaga todas las sub-zonas de dirección (p. ej. durante zoom o minijuego lateral).</summary>
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public bool AreDirectionZonesActive()
+    *
+    * Purpose: Indica si las zonas de dirección del cepillo están habilitadas en la fase actual.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public bool AreDirectionZonesActive()
     {
         return directionZonesActive;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void DeactivateAllZoneGroups()
+    *
+    * Purpose: Desactiva todos los grupos de zonas de dirección y limpia el estado de los detectores.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void DeactivateAllZoneGroups()
     {
         directionZonesActive = false;
@@ -81,7 +150,20 @@ public class BrushGameManager : MonoBehaviour
         BrushDirectionZoneDetector.ClearAllDetectors();
     }
 
-    /// <summary>Activa solo el grupo de zonas de la fase actual (Chewing/Outside/Inside + lado).</summary>
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void ActivateZonesForCurrentPhase()
+    *
+    * Purpose: Activa únicamente el grupo de zonas de dirección correspondiente al tipo y lado actuales.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void ActivateZonesForCurrentPhase()
     {
         DeactivateAllZoneGroups();
@@ -93,6 +175,20 @@ public class BrushGameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void AddClean()
+    *
+    * Purpose: Incrementa el contador de limpieza y avanza de fase al alcanzar el objetivo configurado.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void AddClean()
     {
         cleaned++;
@@ -105,6 +201,20 @@ public class BrushGameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void NextStep()
+    *
+    * Purpose: Avanza la secuencia Chewing → Outside → Inside por lado y dispara eventos de finalización.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void NextStep()
     {
         cleaned = 0;
@@ -184,6 +294,20 @@ public class BrushGameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private GameObject GetZoneGroupFor(ZoneType type, ZoneSide side)
+    *
+    * Purpose: Devuelve el GameObject raíz de zonas de dirección para el tipo y lado solicitados.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private GameObject GetZoneGroupFor(ZoneType type, ZoneSide side)
     {
         if (side == ZoneSide.Right)
@@ -208,11 +332,39 @@ public class BrushGameManager : MonoBehaviour
         return null;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void SetDirtGroupActive(GameObject dirtGroup, bool isActive)
+    *
+    * Purpose: Activa o desactiva un grupo de suciedad delegando en la lógica común de grupos.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void SetDirtGroupActive(GameObject dirtGroup, bool isActive)
     {
         SetGroupActive(dirtGroup, isActive);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void SetGroupActive(GameObject group, bool isActive)
+    *
+    * Purpose: Activa un grupo y sus padres en la jerarquía, o lo desactiva si corresponde.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void SetGroupActive(GameObject group, bool isActive)
     {
         if (group == null)
@@ -224,6 +376,20 @@ public class BrushGameManager : MonoBehaviour
         group.SetActive(isActive);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void EnsureParentHierarchyActive(Transform child)
+    *
+    * Purpose: Enciende ancestros inactivos para que un hijo pueda mostrarse al activarse.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void EnsureParentHierarchyActive(Transform child)
     {
         Transform parent = child.parent;
