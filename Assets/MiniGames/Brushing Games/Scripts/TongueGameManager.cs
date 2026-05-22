@@ -3,6 +3,33 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: TongueGameManager.cs
+*
+* Purpose: Minijuego de lengua etapa 2: spawn de suciedad e higiene, toques, puntos/penalizaciones, timer de inactividad
+*          con aviso parpadeante y victoria al limpiar todo.
+*
+* Funciones públicas en este archivo:
+*   - StartTongueGame(), RemoveDirt(), ClickedHygieneItem().
+*   - Eventos: TongueGameCompleted, TongueGameWon.
+*
+* Referenciado desde:
+*   - CameraTestInput.cs: StartTongueGame, TongueGameCompleted.
+*   - BrushingTongueItem.cs: Select → RemoveDirt / ClickedHygieneItem.
+*   - BrushEndScreen.cs: TongueGameWon → panel final.
+*   - BrushingScoreManager.cs: puntos y penalizaciones.
+*   - Tests/Editor/TongueGameManagerTests.cs, BrushingTongueItemTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class TongueGameManager : MonoBehaviour
 {
     public event System.Action TongueGameCompleted;

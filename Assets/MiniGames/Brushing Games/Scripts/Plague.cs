@@ -1,5 +1,27 @@
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: Plague.cs (clase Plaque)
+*
+* Purpose: Placa bacteriana en minijuego lateral Outside/Inside; se elimina al tocar el cepillo (tag Brush).
+*
+* Funciones en este archivo:
+*   - OnTriggerEnter2D: Destroy si other tiene tag Brush.
+*
+* Referenciado desde:
+*   - PlagueSpawner.cs (PlaqueSpawner): instancia prefabs con este componente en cada diente.
+*   - Tests/Editor/PlagueTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class Plaque : MonoBehaviour
 {
     /*

@@ -3,6 +3,29 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: InstructionPanelUI.cs
+*
+* Purpose: Panel modal de instrucciones con botón Continuar; muestra texto y ejecuta callback al confirmar.
+*
+* Funciones públicas en este archivo:
+*   - Show(string message, Action onContinue), Hide().
+*   - Awake, HandleContinueClicked (privados).
+*
+* Referenciado desde:
+*   - CameraTestInput.cs: instrucciones de inicio, transiciones y fases (Show/Hide).
+*   - Tests/Editor/InstructionPanelUITests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class InstructionPanelUI : MonoBehaviour
 {
     [Header("Panel")]

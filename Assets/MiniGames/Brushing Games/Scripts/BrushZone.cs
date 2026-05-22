@@ -1,6 +1,33 @@
 using UnityEngine;
 
 /*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushZone.cs
+*
+* Purpose: Define zonas de cepillado por fase (Chewing, Outside, Inside) y lado (Left, Right) mediante colliders
+*          y enums compartidos por todo el minijuego principal.
+*
+* Tipos y contenido en este archivo:
+*   - BrushZone (MonoBehaviour): zoneType, zoneSide en cada collider.
+*   - ZoneType (enum): Chewing, Outside, Inside.
+*   - ZoneSide (enum): Left, Right.
+*
+* Referenciado desde:
+*   - BrushZoneDetector.cs: lee zona actual y compara con BrushGameManager.
+*   - BrushDirectionZone.cs, BrushGameManager.cs, BrushController.cs: usan ZoneType.
+*   - Editor/BrushDirectionZonesSetup.cs: crea hijos con zoneType.
+*   - Tests/Editor/BrushZoneTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
+/*
 *FN********************************************************************************************************************
 *
 * public class BrushZone : MonoBehaviour

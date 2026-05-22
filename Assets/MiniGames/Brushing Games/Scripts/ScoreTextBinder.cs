@@ -2,6 +2,31 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: ScoreTextBinder.cs
+*
+* Purpose: Muestra en UI el puntaje actual suscribiéndose a BrushingScoreManager.ScoreChanged (TMP o Text legacy).
+*
+* Funciones en este archivo:
+*   - Awake: autoasigna TMP_Text o Text del mismo objeto.
+*   - OnEnable / OnDisable: suscripción a ScoreChanged.
+*   - HandleScoreChanged(int): formatea con prefix y actualiza texto.
+*
+* Referenciado desde:
+*   - Escena BrushingGame: componente en el texto de puntaje del Canvas (Inspector).
+*   - BrushingScoreManager.cs: evento ScoreChanged.
+*   - Tests/Editor/ScoreTextBinderTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class ScoreTextBinder : MonoBehaviour
 {
     [SerializeField] private TMP_Text scoreTextTMP;

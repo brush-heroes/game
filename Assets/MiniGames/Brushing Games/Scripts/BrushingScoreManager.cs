@@ -4,6 +4,33 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushingScoreManager.cs
+*
+* Purpose: Singleton de puntaje global (persiste entre cargas), feedback +/- opcional, umbrales de éxito y reglas por fase.
+*
+* Funciones públicas en este archivo:
+*   - HasMetSuccessScore(), AddPoints, RemovePoints, ResetScore.
+*   - AddPointsForMouthDirt, AddPointsForTongueStage1, AddPointsForTongueStage2BadBacteria.
+*   - ApplyPenaltyForTongueStage2GoodItem, ApplyPenaltyForTongueStage2IdleTimeout.
+*   - Propiedad CurrentScore; evento ScoreChanged.
+*
+* Referenciado desde:
+*   - DirtHealth.cs, TongueGameManager.cs, BrushEndScreen.cs, LateralZonesVisualManager.cs, ScoreTextBinder.cs.
+*   - CameraTestInput.cs: umbral niño limpio (HasMetSuccessScore).
+*   - StageTimer.cs (consulta indirecta vía isRunning para puntos de boca).
+*   - Tests/Editor/BrushingScoreManagerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushingScoreManager : MonoBehaviour
 {
     public static BrushingScoreManager Instance { get; private set; }

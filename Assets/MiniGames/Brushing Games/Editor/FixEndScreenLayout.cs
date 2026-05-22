@@ -2,6 +2,30 @@ using UnityEngine;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: FixEndScreenLayout.cs (Editor)
+*
+* Purpose: Utilidad de Editor que ajusta el layout del panel final (EndScreenPanel): elimina RestartButton, centra
+*          MenuButton y EndTitle, y fija textos/tamaños de fuente; guarda la escena.
+*
+* Funciones en este archivo:
+*   - Execute(): orquesta cambios en la escena activa.
+*   - FixRT, FixText (privados estáticos).
+*
+* Referenciado desde:
+*   - Invocación manual (no tiene MenuItem); llamar FixEndScreenLayout.Execute() desde consola u otro script Editor.
+*   - Objetos de escena: Canvas/EndScreenPanel/* (relacionado con BrushEndScreen en runtime).
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public static class FixEndScreenLayout
 {
     public static void Execute()

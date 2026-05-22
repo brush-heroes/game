@@ -1,6 +1,34 @@
 using System;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushGameManager.cs
+*
+* Purpose: Orquesta el flujo principal del cepillado (6 fases: chewing/outside/inside × derecha/izquierda), activa grupos
+*          de suciedad y zonas de dirección, y dispara eventos de progreso.
+*
+* Funciones públicas en este archivo:
+*   - StartFromChewingRight(), AddClean(), AreDirectionZonesActive().
+*   - DeactivateAllZoneGroups(), ActivateZonesForCurrentPhase().
+*   - Eventos: OutsideRightCompleted, OutsideLeftCompleted, RightSideCompleted, LeftSideCompleted, BrushingCompleted.
+*
+* Referenciado desde:
+*   - CameraTestInput.cs: inicio, zonas, eventos de lados completados.
+*   - BrushZoneDetector.cs, BrushDirectionZoneDetector.cs, BrushDirt.cs: Instance y fase actual.
+*   - StageTimer.cs: desactiva zonas durante minijuegos laterales.
+*   - Editor/BrushDirectionZonesSetup.cs
+*   - Tests/Editor/BrushGameManagerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushGameManager : MonoBehaviour
 {
     public static BrushGameManager Instance;

@@ -1,6 +1,29 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushCircleDetector.cs
+*
+* Purpose: Detecta un gesto circular con el cepillo y, al cerrar el trazo, daña la suciedad que BrushCleaner tenga activa.
+*
+* Funciones en este archivo:
+*   - Update: registra puntos del movimiento y evalúa si forman un círculo válido.
+*   - (lógica interna): al detectar círculo, TakeDamage en brushCleaner.currentDirt.
+*
+* Referenciado desde:
+*   - Escena: componente en el cepillo junto a BrushCleaner (Inspector).
+*   - Tests/Editor/BrushCircleDetectorTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushCircleDetector : MonoBehaviour
 {
     public float closeDistance = 1.0f;

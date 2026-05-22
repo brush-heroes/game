@@ -1,5 +1,29 @@
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushZoneDetector.cs
+*
+* Purpose: Registra en qué BrushZone está el cepillo (triggers) y valida si coincide con la fase activa del juego.
+*
+* Funciones en este archivo:
+*   - OnTriggerEnter2D / OnTriggerExit2D: actualiza currentZone.
+*   - IsCorrectZone(): compara con BrushGameManager.Instance (currentType, currentSide).
+*
+* Referenciado desde:
+*   - BrushDirt.cs: consulta IsCorrectZone() antes de dañar suciedad.
+*   - Escena: componente en el cepillo (Inspector).
+*   - Tests/Editor/BrushZoneDetectorTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushZoneDetector : MonoBehaviour
 {
     public BrushZone currentZone;

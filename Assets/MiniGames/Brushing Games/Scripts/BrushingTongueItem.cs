@@ -1,6 +1,29 @@
 using System.Collections;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushingTongueItem.cs
+*
+* Purpose: Ítem móvil en la lengua (suciedad o higiene): rebota en límites, responde al toque y aviso visual por inactividad.
+*
+* Funciones públicas en este archivo:
+*   - Init(bounds, gameManager), Select(), CanInteract.
+*   - SetBusy, StartIdleWarningBlink, StopIdleWarningBlink.
+*
+* Referenciado desde:
+*   - TongueGameManager.cs: spawn, toques, RemoveDirt, ClickedHygieneItem, avisos idle.
+*   - Tests/Editor/BrushingTongueItemTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushingTongueItem : MonoBehaviour
 {
     [Header("Tipo de item")]

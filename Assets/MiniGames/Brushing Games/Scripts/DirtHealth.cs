@@ -1,5 +1,30 @@
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: DirtHealth.cs
+*
+* Purpose: Vida de una mancha de suciedad; al llegar a cero destruye el objeto y otorga puntos vía BrushingScoreManager.
+*
+* Funciones en este archivo:
+*   - Start: inicializa currentHealth desde maxHealth.
+*   - TakeDamage(int): resta vida y destruye si llega a 0.
+*   - IsDead(): indica si ya no tiene vida.
+*
+* Referenciado desde:
+*   - BrushCleaner.cs, BrushCircleDetector.cs: daño al cepillar.
+*   - BrushDirt.cs: daño por contacto en zona correcta.
+*   - Tests/Editor/DirtHealthTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class DirtHealth : MonoBehaviour
 {
     public int maxHealth = 3;
