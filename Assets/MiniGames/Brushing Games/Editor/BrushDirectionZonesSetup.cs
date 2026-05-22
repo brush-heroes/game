@@ -65,6 +65,7 @@ public static class BrushDirectionZonesSetup
         var zone = go.AddComponent<BrushDirectionZone>();
         zone.zoneType = zoneType;
         zone.subZone = subZone;
+        zone.overlapPriority = subZone == BrushDirectionSubZone.Front ? 10 : 5;
 
         var collider = go.AddComponent<BoxCollider2D>();
         collider.isTrigger = true;
