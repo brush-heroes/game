@@ -1,5 +1,31 @@
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushController.cs
+*
+* Purpose: Controla escala, espejo y rotación del cepillo según zoom, sub-zona de dirección o poses de minijuegos laterales.
+*
+* Funciones públicas en este archivo:
+*   - SetZoomMode, MirrorDirection, SetStartPose, ApplyDirectionPose.
+*   - SetOutsideRightMinigamePose, SetOutsideLeftMinigamePose, RefreshLateralPoseAfterZoom.
+*   - RestoreSavedPose, SetFollowEnabled.
+*
+* Referenciado desde:
+*   - BrushDirectionZoneDetector.cs: ApplyDirectionPose al entrar en sub-zona.
+*   - CameraTestInput.cs: zoom, poses laterales, inicio de partida.
+*   - Editor/BrushDirectionZonesSetup.cs: FindObjectOfType.
+*   - Tests/Editor/BrushControllerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushController : MonoBehaviour
 {
     private enum OrientationMode

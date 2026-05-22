@@ -1,5 +1,29 @@
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushDirt.cs
+*
+* Purpose: Aplica daño vertical a la suciedad cuando el cepillo está en la zona correcta (BrushZoneDetector) y con
+*          cooldown, notificando limpieza al BrushGameManager al destruirse la mancha.
+*
+* Funciones en este archivo:
+*   - Start: obtiene DirtHealth local.
+*   - OnTriggerStay2D: valida zona con BrushZoneDetector e invoca TakeDamage; AddClean al morir la suciedad.
+*
+* Referenciado desde:
+*   - Escena: prefabs de suciedad con este componente + DirtHealth + tag/collider.
+*   - Tests/Editor/BrushDirtTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushDirt : MonoBehaviour
 {
     private DirtHealth dirtHealth;

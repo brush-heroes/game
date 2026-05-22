@@ -2,6 +2,31 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: CameraTransitionController.cs
+*
+* Purpose: Mueve la cámara ortográfica entre vistas (normal, zoom outside/inside, lengua, inicio) con transición suave.
+*
+* Funciones públicas en este archivo:
+*   - GoToNormalView, GoToInitialStartView, CoGoToInitialStartView.
+*   - GoToOutsideZoomView, GoToLeftOutsideZoomView, GoToTongueZoomView.
+*   - MoveDuration (propiedad).
+*
+* Referenciado desde:
+*   - CameraTestInput.cs: todas las transiciones de flujo (cameraController.*).
+*   - Escena BrushingGame: referencia en CameraTestInput (Inspector).
+*   - Tests/Editor/CameraTransitionControllerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class CameraTransitionController : MonoBehaviour
 {
     public Camera mainCamera;

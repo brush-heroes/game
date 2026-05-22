@@ -1,5 +1,29 @@
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushingDirtSpawner.cs (clase BushingDirtSpawner)
+*
+* Purpose: Genera manchas de suciedad aleatorias dentro de un BoxCollider2D durante minijuegos laterales Outside/Inside.
+*
+* Funciones públicas en este archivo:
+*   - StartSpawning(), StopSpawning(), ClearAll().
+*   - Update (privado): temporizador de spawn mientras isActive.
+*
+* Referenciado desde:
+*   - StageTimer.cs: outsideSpawnerRight/Left, insideSpawnerRight/Left (Start/Stop/Clear).
+*   - Escena BrushingGame: referencias en StageTimer (Inspector).
+*   - Tests/Editor/BrushingDirtSpawnerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BushingDirtSpawner : MonoBehaviour
 {
     public GameObject dirtPrefab;

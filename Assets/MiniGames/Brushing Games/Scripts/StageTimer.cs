@@ -3,6 +3,33 @@ using System.Collections;
 using UnityEngine;
 using TMPro;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: StageTimer.cs
+*
+* Purpose: Temporizador y secuencia de minijuegos laterales (Outside/Inside derecha e izquierda), spawners de suciedad,
+*          UI de timer y feedback visual lateral; dispara eventos al terminar cada lado.
+*
+* Funciones públicas en este archivo:
+*   - StartRightSequence(), StartLeftSequence(), StartTimer, StopTimer.
+*   - Eventos: RightSequenceCompleted, LeftSequenceCompleted.
+*   - Campos: isRunning, isOutsidePhase, spawners BushingDirtSpawner, LateralZonesVisualManager.
+*
+* Referenciado desde:
+*   - CameraTestInput.cs: StartRightSequence, StartLeftSequence, StopTimer, eventos de secuencia.
+*   - BrushGameManager.cs: DeactivateAllZoneGroups al iniciar laterales.
+*   - BrushingScoreManager.cs: IsOutsideTimerRunning consulta isRunning.
+*   - Tests/Editor/StageTimerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class StageTimer : MonoBehaviour
 {
     public event Action RightSequenceCompleted;

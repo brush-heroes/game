@@ -2,6 +2,31 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: TongueSwipeCleaningManager.cs
+*
+* Purpose: Minijuego de lengua etapa 1: el jugador hace pasadas verticales con el cepillo para spawnear y limpiar suciedad
+*          hasta completar el número de trazos requerido.
+*
+* Funciones públicas en este archivo:
+*   - StartCleaningMechanic(), ClearSpawnedDirt().
+*   - Evento CleaningCompleted.
+*
+* Referenciado desde:
+*   - CameraTestInput.cs: inicia mecánica y escucha CleaningCompleted (campo tongueSwipeCleaningManager).
+*   - BrushingScoreManager.cs: AddPointsForTongueStage1 al completar (desde CameraTestInput o manager).
+*   - Tests/Editor/TongueSwipeCleaningManagerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class TongueSwipeCleaningManager : MonoBehaviour
 {
     public event Action CleaningCompleted;

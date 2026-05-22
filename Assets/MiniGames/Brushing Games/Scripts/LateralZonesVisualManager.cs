@@ -1,6 +1,31 @@
 using System;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: LateralZonesVisualManager.cs
+*
+* Purpose: Cambia sprites de dientes laterales de sucio a limpio si el jugador gana puntos suficientes en cada fase lateral.
+*
+* Tipos y funciones en este archivo:
+*   - LateralVisualPhase (enum): OutsideRight, InsideRight, OutsideLeft, InsideLeft.
+*   - LateralZoneVisualEntry: SetDirty(), SetClean().
+*   - LateralZonesVisualManager: BeginPhase, EndPhase; HandleScoreChanged (privado).
+*
+* Referenciado desde:
+*   - StageTimer.cs: BeginPhase/EndPhase en transiciones outside/inside.
+*   - BrushingScoreManager.cs: evento ScoreChanged.
+*   - Tests/Editor/LateralZonesVisualManagerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public enum LateralVisualPhase
 {
     OutsideRight,

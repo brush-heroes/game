@@ -1,5 +1,30 @@
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushCleaner.cs
+*
+* Purpose: Detecta contacto del cepillo con colliders de suciedad (tag Dirt) y aplica daño periódico a DirtHealth
+*          mientras permanece en contacto.
+*
+* Funciones en este archivo:
+*   - OnTriggerEnter2D / OnTriggerExit2D: asigna o libera currentDirt.
+*   - Update: aplica TakeDamage con cooldown mientras hay suciedad activa.
+*
+* Referenciado desde:
+*   - BrushCircleDetector.cs: lee currentDirt para dañar al completar gesto circular.
+*   - Escena BrushingGame: componente en el prefab/objeto del cepillo (Inspector).
+*   - Tests/Editor/BrushCleanerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushCleaner : MonoBehaviour
 {
     public DirtHealth currentDirt;

@@ -3,6 +3,32 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushEndScreen.cs
+*
+* Purpose: Muestra el panel final al ganar el minijuego de lengua; título según puntaje (éxito o reintento) y botón al menú.
+*
+* Funciones en este archivo:
+*   - Start / OnDestroy: suscripción a TongueGameManager.TongueGameWon.
+*   - ShowEndScreen, ApplyEndTitleMessage (privados).
+*   - GoToMenu(): carga MenuScene.
+*
+* Referenciado desde:
+*   - Escena BrushingGame: componente en Canvas/EndScreenPanel (Inspector, botón Menu → GoToMenu).
+*   - TongueGameManager.cs: dispara TongueGameWon al completar lengua etapa 2.
+*   - BrushingScoreManager.cs: HasMetSuccessScore para el mensaje.
+*   - Tests/Editor/BrushEndScreenTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class BrushEndScreen : MonoBehaviour
 {
     [SerializeField] private GameObject endScreenPanel;

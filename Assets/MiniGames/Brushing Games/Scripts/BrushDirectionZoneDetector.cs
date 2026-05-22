@@ -1,6 +1,32 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushDirectionZoneDetector.cs
+*
+* Purpose: Detecta solapamiento del cepillo con BrushDirectionZone, elige la mejor zona (muestras + prioridad) y rota
+*          el cepillo con retardo de estabilidad; puede desactivarse vía BrushGameManager.
+*
+* Funciones en este archivo:
+*   - Awake, Update, OnTriggerEnter2D/Stay/Exit2D, RefreshFromPhysicsOverlap.
+*   - ReevaluateBestZone, ApplyZone, SelectBestZone, ScoreZone, CountBrushSamplesInside.
+*   - ClearCurrentZone(), ClearAllDetectors() (estático).
+*
+* Referenciado desde:
+*   - BrushGameManager.cs: DeactivateAllZoneGroups → ClearAllDetectors; activa grupos de zonas.
+*   - Editor/BrushDirectionZonesSetup.cs: añade componente al cepillo si falta.
+*   - Tests/Editor/BrushDirectionZoneDetectorTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 [RequireComponent(typeof(BrushController))]
 [RequireComponent(typeof(Collider2D))]
 public class BrushDirectionZoneDetector : MonoBehaviour

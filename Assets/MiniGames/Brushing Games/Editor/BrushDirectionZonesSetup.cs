@@ -2,9 +2,30 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-/// <summary>
-/// Crea 3 sub-zonas de dirección (Left / Right / Front) bajo cada grupo de zonas del BrushGameManager.
-/// </summary>
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: BrushDirectionZonesSetup.cs (Editor)
+*
+* Purpose: Herramienta de menú que crea automáticamente sub-zonas Direction_Left/Right/Front bajo cada grupo de zonas
+*          del BrushGameManager y añade BrushDirectionZoneDetector al cepillo si falta.
+*
+* Funciones en este archivo:
+*   - SetupAllZoneGroups() [MenuItem Tools/Brushing Games/Setup Direction Sub-Zones].
+*   - SetupGroup, CreateDirectionChildIfMissing (privados).
+*
+* Referenciado desde:
+*   - Menú Unity: Tools → Brushing Games → Setup Direction Sub-Zones (solo Editor).
+*   - Usa: BrushGameManager, BrushDirectionZone, BrushController, BrushDirectionZoneDetector.
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public static class BrushDirectionZonesSetup
 {
     private const string MenuPath = "Tools/Brushing Games/Setup Direction Sub-Zones";
