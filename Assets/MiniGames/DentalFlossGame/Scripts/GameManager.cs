@@ -2,6 +2,34 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: GameManager.cs
+*
+* Purpose: Singleton del minijuego de hilo dental: temporizador, puntaje, UI (timer/score/panel final),
+*          fin de partida y navegación (reinicio / menú).
+*
+* Funciones en este archivo:
+*   - Awake, Start, Update, UpdateInterface, AddScore, EndGame, Restart, GoToMenu.
+*
+* Referenciado desde:
+*   - Escenas Game.unity, DentalFlossGame.unity (componente en escena).
+*   - FlossController.cs: AddScore, isGameActive.
+*   - TeethProgression.cs: totalScore.
+*   - TipManager.cs: invocado desde EndGame.
+*   - RestartButton.cs: activado al final desde EndGame.
+*   - Tests/Editor/GameManagerTests.cs
+*   - Menu/GameCardUI.cs: LoadFloss carga el flujo del minijuego.
+*
+* Origin: Autoría propia.
+*
+* Documented by: Luis Felipe Gutiérrez Rodríguez
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -17,6 +45,20 @@ public class GameManager : MonoBehaviour
     public GameObject finalPanel;
     public TextMeshProUGUI finalScoreText;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void Awake()
+    *
+    * Purpose: Establece el singleton Instance; destruye duplicados del GameManager en la escena.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void Awake()
     {
         if (Instance == null)
@@ -29,6 +71,20 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void Start()
+    *
+    * Purpose: Restaura timeScale, oculta el panel final y registra inicio del minijuego en consola.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void Start()
     {
         Time.timeScale = 1;
@@ -36,6 +92,20 @@ public class GameManager : MonoBehaviour
         Debug.Log("Juego de Dental Floss iniciado correctamente");
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void Update()
+    *
+    * Purpose: Descuenta remainingTime mientras isGameActive; actualiza UI o llama EndGame al llegar a cero.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void Update()
     {
         if (isGameActive)
@@ -52,12 +122,40 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void UpdateInterface()
+    *
+    * Purpose: Sincroniza timerText y scoreText con remainingTime (redondeado arriba) y totalScore.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void UpdateInterface()
     {
         if (timerText != null) timerText.text = "Tiempo: " + Mathf.Ceil(remainingTime).ToString();
         if (scoreText != null) scoreText.text = "Puntos: " + totalScore;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void AddScore(int amount)
+    *
+    * Purpose: Suma puntos a totalScore solo mientras la partida está activa (isGameActive).
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void AddScore(int amount)
     {
         if (isGameActive)
@@ -66,6 +164,21 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void EndGame()
+    *
+    * Purpose: Finaliza la partida: desactiva juego, muestra panel final, tip aleatorio, puntaje final,
+    *          oculta FlossController y activa RestartButton.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void EndGame()
     {
         isGameActive = false;
@@ -101,14 +214,47 @@ public class GameManager : MonoBehaviour
         // Time.timeScale = 0;  // NO pausar
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void Restart()
+    *
+    * Purpose: Recarga la escena activa con timeScale normalizado (reinicio desde UI).
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void Restart()
     {
         Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void GoToMenu()
+    *
+    * Purpose: Carga MenuScene y restaura timeScale (salida al menú principal). Destruye el MusicManager para evitar música duplicada.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void GoToMenu()
     {
+        MusicManager music = FindObjectOfType<MusicManager>();
+        if (music != null)
+        {
+            Destroy(music.gameObject);
+        }
         Time.timeScale = 1;
         SceneManager.LoadScene("MenuScene");
     }
