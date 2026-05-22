@@ -104,5 +104,49 @@ namespace BrushHeroes.BrushingGames.Tests
 
             Assert.IsTrue(outsideRightFired, "OutsideRightCompleted debe dispararse al completar Outside Right");
         }
+
+        // UNIT-BRUSH-01d: DeactivateAllZoneGroups deshabilita zonas de dirección
+        [Test]
+        public void DeactivateAllZoneGroups_DeshabilitaZonasDireccion()
+        {
+            var group = new GameObject("ChewingRightZones");
+            _mgr.chewingRightZonesGroup = group;
+            _mgr.StartFromChewingRight();
+
+            _mgr.DeactivateAllZoneGroups();
+
+            Assert.IsFalse(_mgr.AreDirectionZonesActive());
+            Assert.IsFalse(group.activeSelf);
+            Object.DestroyImmediate(group);
+        }
+
+        // UNIT-BRUSH-01e: ActivateZonesForCurrentPhase activa el grupo de la fase actual
+        [Test]
+        public void ActivateZonesForCurrentPhase_ActivaGrupoDeFaseActual()
+        {
+            var group = new GameObject("OutsideRightZones");
+            _mgr.outsideRightZonesGroup = group;
+            _mgr.currentType = ZoneType.Outside;
+            _mgr.currentSide = ZoneSide.Right;
+
+            _mgr.ActivateZonesForCurrentPhase();
+
+            Assert.IsTrue(_mgr.AreDirectionZonesActive());
+            Assert.IsTrue(group.activeSelf);
+            Object.DestroyImmediate(group);
+        }
+
+        // UNIT-BRUSH-01f: Sin grupo asignado, ActivateZonesForCurrentPhase no habilita zonas
+        [Test]
+        public void ActivateZonesForCurrentPhase_SinGrupo_NoHabilitaZonas()
+        {
+            _mgr.chewingRightZonesGroup = null;
+            _mgr.currentType = ZoneType.Chewing;
+            _mgr.currentSide = ZoneSide.Right;
+
+            _mgr.ActivateZonesForCurrentPhase();
+
+            Assert.IsFalse(_mgr.AreDirectionZonesActive());
+        }
     }
 }
