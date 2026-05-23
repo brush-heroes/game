@@ -1,9 +1,35 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: FlossController.cs
+*
+* Purpose: Control por arrastre del hilo dental (recto/curvo), lï¿½mites por lado (derecho/izquierdo),
+*          puntuaciï¿½n por tï¿½cnica y cambio de lado al completar la curva en la parte superior.
+*
+* Funciones en este archivo:
+*   - Start, Update, IsPointerOverUI, DesactivarClicks, ActualizarLimitesSegunLado, PerformBoundedMovement,
+*     EvaluateFlossingQuality, SetCurvedFloss, CambiarDeLado, EvaluacionInicio, EvaluacionSalida.
+*
+* Referenciado desde:
+*   - Escena de juego (componente en objeto de seda).
+*   - GameManager.cs: AddScore, isGameActive; EndGame desactiva este objeto.
+*   - TeethProgression.cs: FlipDientes desde CambiarDeLado.
+*   - Tests/Editor/FlossControllerTests.cs
+*
+* Origin: Autorï¿½a propia.
+*
+* Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class FlossController : MonoBehaviour
 {
-    [Header("Configuración de Movimiento")]
+    [Header("Configuraciï¿½n de Movimiento")]
     public float lerpSpeed = 20f;
     public float minY = -0.33f;
     public float maxY = 1.66f;
@@ -20,7 +46,7 @@ public class FlossController : MonoBehaviour
     public GameObject curvedFlossObj;
     public SpriteRenderer normalFlossRenderer;
 
-    [Header("Puntuación")]
+    [Header("Puntuaciï¿½n")]
     public int pointsPerSecondCorrect = 15;
     public int pointsPerSecondCurve = 40;
     public int bonusOnComplete = 25;
@@ -41,6 +67,20 @@ public class FlossController : MonoBehaviour
     private float contadorPuntaje = 0f;
     private bool puedeSerClickeado = true;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void Start()
+    *
+    * Purpose: Coloca la seda en el lado derecho inicial, configura lï¿½mites, sprite curvo oculto y posiciï¿½n base.
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void Start()
     {
         transform.position = posicionInicialSedaDerecha;
@@ -59,6 +99,20 @@ public class FlossController : MonoBehaviour
         lastPosition = transform.position;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void Update()
+    *
+    * Purpose: Gestiona arrastre con ratï¿½n, movimiento acotado, puntuaciï¿½n, modo curva y cambio de lado al llegar a maxY.
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void Update()
     {
         if (Input.GetMouseButtonDown(0) && puedeSerClickeado && GameManager.Instance != null && GameManager.Instance.isGameActive)
@@ -88,7 +142,7 @@ public class FlossController : MonoBehaviour
             else
             {
                 contadorPuntaje = 0f;
-                Debug.Log("Seda curva pausada - continúa presionando para seguir subiendo");
+                Debug.Log("Seda curva pausada - continï¿½a presionando para seguir subiendo");
             }
         }
 
@@ -102,6 +156,20 @@ public class FlossController : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private bool IsPointerOverUI()
+    *
+    * Purpose: Evita iniciar arrastre cuando el puntero estï¿½ sobre un elemento de UI (EventSystem).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private bool IsPointerOverUI()
     {
         if (EventSystem.current == null) return false;
@@ -114,11 +182,39 @@ public class FlossController : MonoBehaviour
         return false;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void DesactivarClicks()
+    *
+    * Purpose: Impide nuevos clics/arrastres sobre la seda (p. ej. al finalizar partida desde otro script).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void DesactivarClicks()
     {
         puedeSerClickeado = false;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void ActualizarLimitesSegunLado()
+    *
+    * Purpose: Asigna currentMinX/currentMaxX y mï¿½rgenes de jalado segï¿½n estaEnLadoDerecho (derecho o izquierdo).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void ActualizarLimitesSegunLado()
     {
         if (estaEnLadoDerecho)
@@ -137,6 +233,20 @@ public class FlossController : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void PerformBoundedMovement()
+    *
+    * Purpose: Mueve la seda hacia la posiciï¿½n del ratï¿½n con Lerp, clamp en Y y X (con margen extra en Y mï¿½nimo).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void PerformBoundedMovement()
     {
         Vector3 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -157,6 +267,20 @@ public class FlossController : MonoBehaviour
         lastPosition = transform.position;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void EvaluateFlossingQuality()
+    *
+    * Purpose: Activa modo curva al jalar en Y mï¿½nimo, otorga puntos por intervalo (recto/curva) vï¿½a GameManager.AddScore.
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void EvaluateFlossingQuality()
     {
         if (enModoCurva)
@@ -204,12 +328,40 @@ public class FlossController : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void SetCurvedFloss(bool active)
+    *
+    * Purpose: Alterna visual entre seda curva (GameObject) y seda recta (SpriteRenderer).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void SetCurvedFloss(bool active)
     {
         if (curvedFlossObj != null) curvedFlossObj.SetActive(active);
         if (normalFlossRenderer != null) normalFlossRenderer.enabled = !active;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void CambiarDeLado()
+    *
+    * Purpose: Tras completar un lado, invierte lado, reposiciona seda, actualiza lï¿½mites y voltea dientes (TeethProgression).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void CambiarDeLado()
     {
         estaEnLadoDerecho = !estaEnLadoDerecho;
@@ -232,11 +384,39 @@ public class FlossController : MonoBehaviour
         Debug.Log(estaEnLadoDerecho ? "Cambiado a lado DERECHO" : "Cambiado a lado IZQUIERDO");
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void EvaluacionInicio()
+    *
+    * Purpose: Registro en consola al comenzar un arrastre de la seda (feedback de depuraciï¿½n).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void EvaluacionInicio()
     {
-        Debug.Log("Comenzó movimiento de seda");
+        Debug.Log("Comenzï¿½ movimiento de seda");
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void EvaluacionSalida()
+    *
+    * Purpose: Registro en consola al soltar la seda fuera del modo curva (fin de movimiento normal).
+    *
+    * Origin: Autorï¿½a propia.
+    *
+    * Documented by: Luis Felipe Gutiï¿½rrez Rodrï¿½guez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     void EvaluacionSalida()
     {
         Debug.Log("Movimiento normal terminado");
