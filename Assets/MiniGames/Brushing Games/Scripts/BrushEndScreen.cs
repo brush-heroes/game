@@ -13,12 +13,13 @@ using UnityEngine.UI;
 * Funciones en este archivo:
 *   - Start / OnDestroy: suscripción a TongueGameManager.TongueGameWon.
 *   - ShowEndScreen, ApplyEndTitleMessage (privados).
-*   - GoToMenu(): carga MenuScene.
+*   - GoToMenu(): detiene música (BrushingMusicManager) y carga MenuScene.
 *
 * Referenciado desde:
 *   - Escena BrushingGame: componente en Canvas/EndScreenPanel (Inspector, botón Menu → GoToMenu).
 *   - TongueGameManager.cs: dispara TongueGameWon al completar lengua etapa 2.
 *   - BrushingScoreManager.cs: HasMetSuccessScore para el mensaje.
+*   - BrushingMusicManager.cs: StopAndClear al salir.
 *   - Tests/Editor/BrushEndScreenTests.cs
 *
 * Origin: Autoría propia.
@@ -180,6 +181,7 @@ public class BrushEndScreen : MonoBehaviour
     */
     public void GoToMenu()
     {
+        BrushingMusicManager.StopAndClear();
         SceneManager.LoadScene("MenuScene");
     }
 }
