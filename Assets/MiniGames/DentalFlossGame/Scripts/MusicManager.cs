@@ -13,7 +13,7 @@ using UnityEngine;
 *
 * Referenciado desde:
 *   - Escena Start.unity (objeto MusicManager con AudioSource).
-*   - GameManager.cs: GoToMenu destruye el GameObject del MusicManager antes de cargar MenuScene.
+*   - GameManager.cs: GoToMenu y FlossPauseManager llaman StopAndClear antes de cargar MenuScene.
 *
 * Origin: Autoría propia.
 *
@@ -80,6 +80,50 @@ public class MusicManager : MonoBehaviour
         {
             audioSource.Play();
         }
+    }
+
+    /*
+    *FN********************************************************************************************************************
+    *
+    * void OnDestroy()
+    *
+    * Purpose: Limpia la referencia estática al destruirse el MusicManager.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
+    void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public static void StopAndClear()
+    *
+    * Purpose: Detiene y destruye el MusicManager persistente antes de volver al menú principal.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Luis Felipe Gutiérrez Rodríguez
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
+    public static void StopAndClear()
+    {
+        if (Instance == null)
+            return;
+
+        var go = Instance.gameObject;
+        Instance = null;
+        Object.Destroy(go);
     }
 
     /*
