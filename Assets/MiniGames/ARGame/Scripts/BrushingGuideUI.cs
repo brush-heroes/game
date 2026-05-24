@@ -65,6 +65,7 @@ public class BrushingGuideUI : MonoBehaviour
     {
         if (sessionManager == null) return;
         sessionManager.OnSessionStarted += HandleSessionStarted;
+        sessionManager.OnZoneComplete  += HandleZoneAnnouncement;
         sessionManager.OnStepChanged   += HandleStepChanged;
         sessionManager.OnSessionEnded  += HandleSessionEnded;
         sessionManager.OnSessionFailed += HandleSessionFailed;
@@ -74,6 +75,7 @@ public class BrushingGuideUI : MonoBehaviour
     {
         if (sessionManager == null) return;
         sessionManager.OnSessionStarted -= HandleSessionStarted;
+        sessionManager.OnZoneComplete  -= HandleZoneAnnouncement;
         sessionManager.OnStepChanged   -= HandleStepChanged;
         sessionManager.OnSessionEnded  -= HandleSessionEnded;
         sessionManager.OnSessionFailed -= HandleSessionFailed;
@@ -108,14 +110,25 @@ public class BrushingGuideUI : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Switches the guide animation to the upcoming zone at the START of the sign phase
+    /// (3 s before the zone actually becomes active). This way the new sprite is already
+    /// playing underneath the sign overlay, so when the sign fades out the player sees the
+    /// animation directly — no brief white flash between sign and sprite.
+    /// </summary>
+    void HandleZoneAnnouncement(SessionStep upcomingStep)
+    {
+        if (_zoneTransitionRoutine != null) StopCoroutine(_zoneTransitionRoutine);
+        _zoneTransitionRoutine = StartCoroutine(ZoneTransitionRoutine(upcomingStep.zone));
+    }
+
     void HandleStepChanged(SessionStep step, int stepIndex)
     {
+        // Reset the alert timer; the animation itself was already swapped in
+        // HandleZoneAnnouncement, so we don't restart the SpriteAnimator here.
         _zoneStartTime = Time.time;
         _alertShown = false;
         if (alertPanel != null) alertPanel.SetActive(false);
-
-        if (_zoneTransitionRoutine != null) StopCoroutine(_zoneTransitionRoutine);
-        _zoneTransitionRoutine = StartCoroutine(ZoneTransitionRoutine(step.zone));
     }
 
     void HandleSessionEnded()

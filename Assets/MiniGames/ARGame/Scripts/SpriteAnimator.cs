@@ -6,7 +6,7 @@ using UnityEngine.UI;
 // Generic sprite frame animator — works with SpriteRenderer or UI Image on the same GameObject.
 public class SpriteAnimator : MonoBehaviour
 {
-    [SerializeField] float fps = 8f;
+    [SerializeField] float fps = 21f;
 
     SpriteRenderer _sr;
     Image _img;
@@ -47,17 +47,39 @@ public class SpriteAnimator : MonoBehaviour
 
     IEnumerator Animate(Sprite[] frames, bool loop, Action onDone)
     {
-        var delay = new WaitForSeconds(fps > 0 ? 1f / fps : 0.125f);
-        do
-        {
-            for (int i = 0; i < frames.Length; i++)
-            {
-                Apply(frames[i]);
-                yield return delay;
-            }
-        } while (loop);
+        // Drive the animation off accumulated Time.deltaTime instead of WaitForSeconds.
+        // Allocating a new WaitForSeconds every frame causes steady GC pressure that shows
+        // up as a brief stutter ("pause") whenever the GC kicks in — typically right at the
+        // loop boundary because that's where the allocation rate has been highest.
+        // Using deltaTime accumulation produces a seamless loop with zero per-frame allocs.
+        float frameDelay = (fps > 0) ? (1f / fps) : 0.05f;
+        int idx = 0;
+        float timer = 0f;
 
-        onDone?.Invoke();
+        // Skip to the first non-null sprite so we never apply null on the leading edge —
+        // doing so would set Image.sprite to null and briefly show the white panel
+        // background until the next valid frame.
+        while (idx < frames.Length && frames[idx] == null) idx++;
+        if (idx >= frames.Length) yield break;
+        Apply(frames[idx]);
+
+        while (true)
+        {
+            yield return null;
+            timer += Time.deltaTime;
+            while (timer >= frameDelay)
+            {
+                timer -= frameDelay;
+                idx++;
+                if (idx >= frames.Length)
+                {
+                    if (!loop) { onDone?.Invoke(); yield break; }
+                    idx = 0; // restart loop IMMEDIATELY — no extra wait
+                }
+                Sprite f = frames[idx];
+                if (f != null) Apply(f);
+            }
+        }
     }
 
     void Apply(Sprite s)

@@ -2,6 +2,31 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/*
+*MOD*******************************************************************************************************************
+*
+* ARCHIVO: TongueSwipeCleaningManager.cs
+*
+* Purpose: Minijuego de lengua etapa 1: el jugador hace pasadas verticales con el cepillo para spawnear y limpiar suciedad
+*          hasta completar el número de trazos requerido.
+*
+* Funciones públicas en este archivo:
+*   - StartCleaningMechanic(), ClearSpawnedDirt().
+*   - Evento CleaningCompleted.
+*
+* Referenciado desde:
+*   - CameraTestInput.cs: inicia mecánica y escucha CleaningCompleted (campo tongueSwipeCleaningManager).
+*   - BrushingScoreManager.cs: AddPointsForTongueStage1 al completar (desde CameraTestInput o manager).
+*   - Tests/Editor/TongueSwipeCleaningManagerTests.cs
+*
+* Origin: Autoría propia.
+*
+* Documented by: Carlos David Mercado Gallego
+* Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+*
+***********************************************************************************************************************
+*/
+
 public class TongueSwipeCleaningManager : MonoBehaviour
 {
     public event Action CleaningCompleted;
@@ -39,6 +64,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
     private Vector3 strokeStartPosition;
     private float lastValidStrokeTopY;
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void StartCleaningMechanic()
+    *
+    * Purpose: Inicializa la mecánica de pasadas verticales en lengua, spawnea suciedad y fija el número de pasadas requeridas.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void StartCleaningMechanic()
     {
         if (brushTransform == null)
@@ -69,6 +108,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         Debug.Log($"[TongueSwipe] Pasadas necesarias: {requiredStrokes}");
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void Update()
+    *
+    * Purpose: Rastrea el cepillo cada frame, valida pasadas verticales dentro de la lengua y gestiona el reinicio tras cada pasada.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void Update()
     {
         if (!mechanicActive || brushTransform == null)
@@ -88,6 +141,7 @@ public class TongueSwipeCleaningManager : MonoBehaviour
 
         if (waitingForReset)
         {
+            // El jugador debe bajar el cepillo antes de contar otra pasada válida
             if (currentPosition.y <= lastValidStrokeTopY - resetDropDistance)
             {
                 waitingForReset = false;
@@ -108,6 +162,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         previousBrushPosition = currentPosition;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void EvaluateStroke(Vector3 currentPosition)
+    *
+    * Purpose: Valida un trazo ascendente principalmente vertical; cuenta pasada, quita suciedad y completa si alcanza el total.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void EvaluateStroke(Vector3 currentPosition)
     {
         float deltaY = currentPosition.y - strokeStartPosition.y;
@@ -136,6 +204,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void SpawnDirt(int amount)
+    *
+    * Purpose: Instancia prefabs de suciedad en posiciones aleatorias dentro de los límites de la lengua.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void SpawnDirt(int amount)
     {
         if (dirtPrefabs == null || dirtPrefabs.Length == 0)
@@ -154,6 +236,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         }
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private Vector2 GetRandomPointInsideTongue()
+    *
+    * Purpose: Busca un punto aleatorio dentro del collider/sprite de lengua con reintentos y padding de borde.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private Vector2 GetRandomPointInsideTongue()
     {
         Bounds bounds = GetTongueBounds();
@@ -172,6 +268,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         return bounds.center;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void RemoveOneDirtInOrder()
+    *
+    * Purpose: Desactiva la suciedad más alta (arriba→abajo) y suma puntos de etapa 1 de lengua al gestor de score.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void RemoveOneDirtInOrder()
     {
         GameObject topMostDirt = null;
@@ -194,9 +304,26 @@ public class TongueSwipeCleaningManager : MonoBehaviour
             return;
 
         topMostDirt.SetActive(false);
+        if (BrushingScoreManager.Instance != null)
+            BrushingScoreManager.Instance.AddPointsForTongueStage1();
+
         Debug.Log($"[TongueSwipe] Suciedad eliminada arriba->abajo en Y={topMostY:F2}");
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private void CompleteMechanic()
+    *
+    * Purpose: Desactiva la mecánica y notifica a orquestadores que la limpieza por pasadas terminó.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private void CompleteMechanic()
     {
         mechanicActive = false;
@@ -204,6 +331,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         CleaningCompleted?.Invoke();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * public void ClearSpawnedDirt()
+    *
+    * Purpose: Destruye toda la suciedad generada y vacía la lista interna de instancias.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     public void ClearSpawnedDirt()
     {
         for (int i = 0; i < spawnedDirt.Count; i++)
@@ -215,11 +356,39 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         spawnedDirt.Clear();
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private bool HasValidBounds()
+    *
+    * Purpose: Comprueba que exista collider o sprite renderer para delimitar el área de la lengua.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private bool HasValidBounds()
     {
         return tongueBoundsCollider != null || tongueBoundsSpriteRenderer != null;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private bool IsPointInsideTongue(Vector2 point)
+    *
+    * Purpose: Determina si un punto del mundo está dentro del collider o bounds del sprite de lengua.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private bool IsPointInsideTongue(Vector2 point)
     {
         if (tongueBoundsCollider != null)
@@ -231,6 +400,20 @@ public class TongueSwipeCleaningManager : MonoBehaviour
         return false;
     }
 
+    /*
+    *FN********************************************************************************************************************
+    *
+    * private Bounds GetTongueBounds()
+    *
+    * Purpose: Obtiene los límites AABB de la lengua desde collider o sprite renderer disponible.
+    *
+    * Origin: Autoría propia.
+    *
+    * Documented by: Carlos David Mercado Gallego
+    * Performed by: Equipo de tesis Brush Heroes, Pontificia Universidad Javeriana
+    *
+    ***********************************************************************************************************************
+    */
     private Bounds GetTongueBounds()
     {
         if (tongueBoundsCollider != null)

@@ -1,0 +1,19 @@
+{
+    "name": "BrushHeroes.Menu",
+    "rootNamespace": "",
+    "references": [
+        "BrushHeroes.Core",
+        "BrushHeroes.PlayerData",
+        "BrushHeroes.ARGame",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
