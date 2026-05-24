@@ -43,6 +43,9 @@ public class GameManager : MonoBehaviour
     /// <summary>True mientras la partida está en curso (permite pausar).</summary>
     public bool CanPause => isGameActive;
 
+    /// <summary>Fires once when the game session ends (timer reaches zero).</summary>
+    public event System.Action GameEnded;
+
     [Header("UI References")]
     public TextMeshProUGUI timerText;
     public TextMeshProUGUI scoreText;
@@ -188,6 +191,7 @@ public class GameManager : MonoBehaviour
         isGameActive = false;
         FlossPauseManager.EnsureUnpaused();
         remainingTime = 0;
+        GameEnded?.Invoke();
 
         if (finalPanel != null)
         {
