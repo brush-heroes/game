@@ -166,9 +166,9 @@ public class HistoryPanel : MonoBehaviour
 
     static string TitleFor(string type) => type switch
     {
-        MinigameTypes.AR        => "Historial — Cepillado AR",
-        MinigameTypes.Cepillado => "Historial — Cepillado interactivo",
-        MinigameTypes.Seda      => "Historial — Hilo dental",
+        MinigameTypes.AR        => "Cepillado AR",
+        MinigameTypes.Cepillado => "Cepillado interactivo",
+        MinigameTypes.Seda      => "Hilo dental",
         _ => "Historial",
     };
 
