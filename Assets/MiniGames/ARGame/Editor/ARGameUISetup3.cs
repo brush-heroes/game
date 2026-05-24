@@ -287,15 +287,14 @@ public class ARGameUISetup3
         SetRef(znSO, "zoneImage",      zoneImg);
         SetRef(znSO, "zoneText",       zoneTMP);
 
-        // Zone indicator sprites (one per zone)
+        // Zone indicator sprites (legacy 6-zone setup; new sprite wiring lives in mouthv2/).
+        // Kept for backward-compat; new zones are wired by ARGameMouthV2Setup instead.
         var znEntries = new (MouthZone zone, string ind)[]
         {
-            (MouthZone.UpperLeft,  "upper_left.png"),
-            (MouthZone.UpperRight, "upper_right.png"),
-            (MouthZone.FrontUpper, "upper_front.png"),
-            (MouthZone.LowerLeft,  "lower_left.png"),
-            (MouthZone.LowerRight, "lower_right.png"),
-            (MouthZone.FrontLower, "lower_front.png"),
+            (MouthZone.UpperExteriorLeft,  "upper_left.png"),
+            (MouthZone.UpperExteriorRight, "upper_right.png"),
+            (MouthZone.LowerExteriorLeft,  "lower_left.png"),
+            (MouthZone.LowerExteriorRight, "lower_right.png"),
         };
         var znArr = znSO.FindProperty("zoneGuideData");
         znArr.arraySize = znEntries.Length;
