@@ -19,6 +19,7 @@ using UnityEngine.SceneManagement;
 *   - TeethProgression.cs: totalScore.
 *   - TipManager.cs: invocado desde EndGame.
 *   - RestartButton.cs: activado al final desde EndGame.
+*   - FlossPauseManager.cs: pausa manual durante la partida.
 *   - Tests/Editor/GameManagerTests.cs
 *   - Menu/GameCardUI.cs: LoadFloss carga el flujo del minijuego.
 *
@@ -38,6 +39,9 @@ public class GameManager : MonoBehaviour
     public float remainingTime = 20f;
     public int totalScore = 0;
     public bool isGameActive = true;
+
+    /// <summary>True mientras la partida está en curso (permite pausar).</summary>
+    public bool CanPause => isGameActive;
 
     [Header("UI References")]
     public TextMeshProUGUI timerText;
@@ -182,6 +186,7 @@ public class GameManager : MonoBehaviour
     void EndGame()
     {
         isGameActive = false;
+        FlossPauseManager.EnsureUnpaused();
         remainingTime = 0;
 
         if (finalPanel != null)
@@ -250,12 +255,8 @@ public class GameManager : MonoBehaviour
     */
     public void GoToMenu()
     {
-        MusicManager music = FindObjectOfType<MusicManager>();
-        if (music != null)
-        {
-            Destroy(music.gameObject);
-        }
-        Time.timeScale = 1;
+        FlossPauseManager.EnsureUnpaused();
+        MusicManager.StopAndClear();
         SceneManager.LoadScene("MenuScene");
     }
 }
