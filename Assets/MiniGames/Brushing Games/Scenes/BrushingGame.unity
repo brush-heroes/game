@@ -897,7 +897,7 @@ SpriteRenderer:
   m_SortingLayerID: 464841831
   m_SortingLayer: 11
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: cffd04ee4ae52f74fa1f1d2c61fd26d5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 74173bb1e993b6b4fa454cdd701de1e5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -917,8 +917,8 @@ Transform:
   m_GameObject: {fileID: 86625498}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.87, y: -5.21, z: -2.3530664}
-  m_LocalScale: {x: 4.9673085, y: 3.4265866, z: 1}
+  m_LocalPosition: {x: -4.14, y: -4.64, z: -2.3530664}
+  m_LocalScale: {x: 3.844371, y: 2.4590752, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -4006,7 +4006,7 @@ MonoBehaviour:
   mouth: {fileID: 973059325}
   ninoSucio: {fileID: 86625498}
   tongueStage: {fileID: 1422906942}
-  ninoCleanSprite: {fileID: 21300000, guid: 9bc237de9b70c6f45a296705a2666a25, type: 3}
+  ninoCleanSprite: {fileID: 21300000, guid: 8784835302b257b4ebb7df1fc881f634, type: 3}
   cleanChildScoreThreshold: 1200
   startInstructionLine1: Usa el cepillo para limpiar la suciedad que se ve encima
     de los dientes.
@@ -9628,7 +9628,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: -20}
   m_SizeDelta: {x: 320, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1077347340
@@ -18665,7 +18665,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
   m_AnchoredPosition: {x: 0, y: -24}
-  m_SizeDelta: {x: 120, y: 120}
+  m_SizeDelta: {x: 90, y: 90}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!1 &2129275760
 GameObject:

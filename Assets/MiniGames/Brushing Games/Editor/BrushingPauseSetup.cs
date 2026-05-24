@@ -141,7 +141,7 @@ public static class BrushingPauseSetup
         btnRT.anchorMax = new Vector2(0.5f, 1f);
         btnRT.pivot = new Vector2(0.5f, 1f);
         btnRT.anchoredPosition = new Vector2(0f, -24f);
-        btnRT.sizeDelta = new Vector2(120f, 120f);
+        btnRT.sizeDelta = new Vector2(90f, 90f);
     }
 
     static BrushingPauseManager CreateOrGetPauseManager(Transform canvas)
