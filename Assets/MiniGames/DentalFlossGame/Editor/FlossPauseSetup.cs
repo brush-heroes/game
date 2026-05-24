@@ -140,7 +140,7 @@ public static class FlossPauseSetup
         btnRT.anchorMax = new Vector2(0.5f, 1f);
         btnRT.pivot = new Vector2(0.5f, 1f);
         btnRT.anchoredPosition = new Vector2(0f, -24f);
-        btnRT.sizeDelta = new Vector2(120f, 120f);
+        btnRT.sizeDelta = new Vector2(50f, 50f);
     }
 
     static FlossPauseManager CreateOrGetPauseManager(Transform canvas)
