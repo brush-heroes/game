@@ -50,24 +50,30 @@ public class MouthZoneManager : MonoBehaviour
     /// </summary>
     public Transform[] GetTransformsForZone(MouthZone zone)
     {
+        // NOTE on left/right: the FacePrefab anchor points were named based on the FacePrefab's
+        // own local axes, but ARFaceManager mirrors the face so that LEFT on the user's face
+        // ends up on the RIGHT-named anchors and vice-versa. We deliberately cross-wire the
+        // zones below so the player's actual left-side teeth use the "Right"-suffixed anchors
+        // (and the other way around). The surface/tongue anchors are symmetric, so they don't
+        // need cross-wiring.
         switch (zone)
         {
             // Exterior and interior share the same 2 arch corners on their side.
             case MouthZone.LowerExteriorLeft:
             case MouthZone.LowerInteriorLeft:
-                return new[] { lowerLeft, lowerFrontLeft };
+                return new[] { lowerRight, lowerFrontRight };
 
             case MouthZone.LowerExteriorRight:
             case MouthZone.LowerInteriorRight:
-                return new[] { lowerRight, lowerFrontRight };
+                return new[] { lowerLeft, lowerFrontLeft };
 
             case MouthZone.UpperExteriorLeft:
             case MouthZone.UpperInteriorLeft:
-                return new[] { upperLeft, upperFrontLeft };
+                return new[] { upperRight, upperFrontRight };
 
             case MouthZone.UpperExteriorRight:
             case MouthZone.UpperInteriorRight:
-                return new[] { upperRight, upperFrontRight };
+                return new[] { upperLeft, upperFrontLeft };
 
             case MouthZone.LowerSurface:
                 return new[] { lowerLeftSurface, lowerRightSurface, lowerFrontLeftSurface, lowerFrontRightSurface };

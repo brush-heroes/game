@@ -105,10 +105,17 @@ public class VirtualBrushController : MonoBehaviour
 
     void TryCleanBacteria2D()
     {
-        // World-space proximity test: zones now span multiple reference points, so a single
-        // zone-local 2D space no longer applies. The brush still only contributes score in
-        // the active zone — ScoreManager.RegisterCleanResult decides correct vs. wrong zone.
+        // The brush moves on the camera-facing plane (touch input lives in screen space),
+        // while bacteria sit on the face surface — which is offset in depth by `surfaceDistance`.
+        // A pure 3D world-space distance check fails because the brush is always at finger
+        // depth (~30 cm from camera) and bacteria are a few cm closer or further. We project
+        // both positions onto the plane perpendicular to the camera forward axis so only the
+        // on-screen distance matters, which matches what the player perceives.
+        Camera cam = Camera.main;
+        if (cam == null) return;
+
         Vector3 bristlesWorld = transform.position + transform.up * bristlesOffsetY;
+        Vector3 camForward    = cam.transform.forward;
 
         MouthZone targetZone = sessionManager.CurrentZone;
         bool targetStillHasWork = bacteriaSpawner != null &&
@@ -121,7 +128,11 @@ public class VirtualBrushController : MonoBehaviour
             GameObject bacteria = bacteriaObjects[i];
             if (bacteria == null) continue;
 
-            if (Vector3.Distance(bacteria.transform.position, bristlesWorld) < cleaningRadius)
+            // Flatten the world delta onto the camera-facing plane (ignores depth).
+            Vector3 delta = bacteria.transform.position - bristlesWorld;
+            Vector3 flat  = Vector3.ProjectOnPlane(delta, camForward);
+
+            if (flat.sqrMagnitude < cleaningRadius * cleaningRadius)
             {
                 IsCleaning = true;
                 Bacteria cleanable = bacteria.GetComponentInChildren<Bacteria>(true);

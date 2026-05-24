@@ -119,16 +119,12 @@ public class SessionManager : MonoBehaviour
         totalSessionTime += Time.deltaTime;
         stepTimer        += Time.deltaTime;
 
-        if (totalTimeLimit > 0 && totalSessionTime >= totalTimeLimit)
-        {
-            FailSession();
-            return;
-        }
-
         if (_transitionPending) return;
 
-        // Time-based zone advance: each zone lasts `step.duration` seconds of active brushing.
-        // Early completion (all bacteria cleaned in this zone) also advances.
+        // Time-based zone advance: each zone lasts `step.duration` seconds. The session ends
+        // ONLY when all zones complete (no time-limit fail). Early completion (all bacteria
+        // cleaned in this zone) also advances. Players can never fail by running out of time —
+        // they simply get a lower score by not cleaning everything.
         SessionStep currentStep = GetCurrentStep();
         bool durationElapsed = currentStep.duration > 0 && stepTimer >= currentStep.duration;
         bool zoneFinishedEarly = bacteriaSpawner != null && bacteriaSpawner.IsZoneComplete(CurrentZone);

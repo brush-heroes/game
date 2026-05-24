@@ -44,8 +44,8 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -110,223 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tongue_00
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 1188
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 79f81f204c78e3d90800000000000000
-      internalID: -7116101085266079849
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_01
-      rect:
-        serializedVersion: 2
-        x: 409
-        y: 1188
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6c2cd15acf7e8daa0800000000000000
-      internalID: -6135899420004334906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_02
-      rect:
-        serializedVersion: 2
-        x: 818
-        y: 1188
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 583170ce20fc0f4f0800000000000000
-      internalID: -796909522587806843
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_03
-      rect:
-        serializedVersion: 2
-        x: 1227
-        y: 1188
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fa71fbaee6fc71480800000000000000
-      internalID: -8928439660946974801
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_04
-      rect:
-        serializedVersion: 2
-        x: 1636
-        y: 1188
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 461aaafa50a926250800000000000000
-      internalID: 5936476608040444260
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_05
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 891
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 50f4e8d5b11221380800000000000000
-      internalID: -9002096303742759163
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_06
-      rect:
-        serializedVersion: 2
-        x: 409
-        y: 891
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: df90ff075b394fe40800000000000000
-      internalID: 5689334636769905149
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_07
-      rect:
-        serializedVersion: 2
-        x: 818
-        y: 891
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 16c3ce61465f7a280800000000000000
-      internalID: -9031980717438124959
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_08
-      rect:
-        serializedVersion: 2
-        x: 1227
-        y: 891
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 40631310c07d2b9b0800000000000000
-      internalID: -5065750184278804988
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: tongue_09
-      rect:
-        serializedVersion: 2
-        x: 1636
-        y: 891
-        width: 409
-        height: 297
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: bf96081b2224e6f40800000000000000
-      internalID: 5723584893208783355
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: tongue_10
       rect:
         serializedVersion: 2
         x: 0
-        y: 594
-        width: 409
-        height: 297
+        y: 699.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -344,10 +134,10 @@ TextureImporter:
       name: tongue_11
       rect:
         serializedVersion: 2
-        x: 409
-        y: 594
-        width: 409
-        height: 297
+        x: 480
+        y: 699.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -365,10 +155,10 @@ TextureImporter:
       name: tongue_12
       rect:
         serializedVersion: 2
-        x: 818
-        y: 594
-        width: 409
-        height: 297
+        x: 960
+        y: 699.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -386,10 +176,10 @@ TextureImporter:
       name: tongue_13
       rect:
         serializedVersion: 2
-        x: 1227
-        y: 594
-        width: 409
-        height: 297
+        x: 1440
+        y: 699.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -407,10 +197,10 @@ TextureImporter:
       name: tongue_14
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 594
-        width: 409
-        height: 297
+        x: 1920
+        y: 699.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -429,9 +219,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 297
-        width: 409
-        height: 297
+        y: 351.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -449,10 +239,10 @@ TextureImporter:
       name: tongue_16
       rect:
         serializedVersion: 2
-        x: 409
-        y: 297
-        width: 409
-        height: 297
+        x: 480
+        y: 351.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -470,10 +260,10 @@ TextureImporter:
       name: tongue_17
       rect:
         serializedVersion: 2
-        x: 818
-        y: 297
-        width: 409
-        height: 297
+        x: 960
+        y: 351.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -491,10 +281,10 @@ TextureImporter:
       name: tongue_18
       rect:
         serializedVersion: 2
-        x: 1227
-        y: 297
-        width: 409
-        height: 297
+        x: 1440
+        y: 351.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -512,10 +302,10 @@ TextureImporter:
       name: tongue_19
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 297
-        width: 409
-        height: 297
+        x: 1920
+        y: 351.2
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -534,9 +324,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 409
-        height: 297
+        y: 3.2000122
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -554,10 +344,10 @@ TextureImporter:
       name: tongue_21
       rect:
         serializedVersion: 2
-        x: 409
-        y: 0
-        width: 409
-        height: 297
+        x: 480
+        y: 3.2000122
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -575,10 +365,10 @@ TextureImporter:
       name: tongue_22
       rect:
         serializedVersion: 2
-        x: 818
-        y: 0
-        width: 409
-        height: 297
+        x: 960
+        y: 3.2000122
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -596,10 +386,10 @@ TextureImporter:
       name: tongue_23
       rect:
         serializedVersion: 2
-        x: 1227
-        y: 0
-        width: 409
-        height: 297
+        x: 1440
+        y: 3.2000122
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -617,10 +407,10 @@ TextureImporter:
       name: tongue_24
       rect:
         serializedVersion: 2
-        x: 1636
-        y: 0
-        width: 409
-        height: 297
+        x: 1920
+        y: 3.2000122
+        width: 480
+        height: 348.8
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -630,6 +420,216 @@ TextureImporter:
       bones: []
       spriteID: 13a98e585ea8860e0800000000000000
       internalID: -2276416893237028303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1395.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f6e79eb262298f47bad66db4c0b249b
+      internalID: -1580056585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_1
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1395.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 013d3fe9ec22b0d41857a3326e058985
+      internalID: -838978499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_2
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1395.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42cde3b0bb452b0409ed02a38d0d5db1
+      internalID: -1330152881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_3
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1395.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7d3ae8643142ef41922fec708aeb636
+      internalID: 1338056019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_4
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1395.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f23798a8bdd117b4f89a48d6f3a58729
+      internalID: -2111188524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1047.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7076a8ad82c35c24cae08db77bf3715a
+      internalID: -646936056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_6
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 1047.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 077a927797c91b64b87cf2e6f344c403
+      internalID: 900499481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_7
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1047.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb104003e65f2146b91792339d48465
+      internalID: 1468455726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_8
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1047.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fe4f3d3ff4e6ed459de5b6508bbc6aa
+      internalID: -1559916925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: tongue_9
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 1047.2
+        width: 480
+        height: 348.8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6bb479243a06d348b42f0b0a50e3d70
+      internalID: -79119478
       vertices: []
       indices: 
       edges: []
@@ -645,16 +645,8 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      tongue_00: -7116101085266079849
-      tongue_01: -6135899420004334906
-      tongue_02: -796909522587806843
-      tongue_03: -8928439660946974801
-      tongue_04: 5936476608040444260
-      tongue_05: -9002096303742759163
-      tongue_06: 5689334636769905149
-      tongue_07: -9031980717438124959
-      tongue_08: -5065750184278804988
-      tongue_09: 5723584893208783355
+      tongue_0: -1580056585
+      tongue_1: -838978499
       tongue_10: -1173924004403990508
       tongue_11: -9011986528584185241
       tongue_12: -5139818819594272967
@@ -665,11 +657,19 @@ TextureImporter:
       tongue_17: 6216017346125959900
       tongue_18: -3209451405245385195
       tongue_19: -5411015587799043736
+      tongue_2: -1330152881
       tongue_20: 4993794667801619531
       tongue_21: -8130048782615561194
       tongue_22: 8990042364986692252
       tongue_23: 7261165817604432503
       tongue_24: -2276416893237028303
+      tongue_3: 1338056019
+      tongue_4: -2111188524
+      tongue_5: -646936056
+      tongue_6: 900499481
+      tongue_7: 1468455726
+      tongue_8: -1559916925
+      tongue_9: -79119478
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

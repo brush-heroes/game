@@ -232,21 +232,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sessionManager: {fileID: 1446861475}
   brushController: {fileID: 260711361}
-  zoneSounds:
-  - zone: 4
-    clip: {fileID: 8300000, guid: 7a183c3ee61877044b278b972ec177f2, type: 3}
-  - zone: 3
-    clip: {fileID: 8300000, guid: 193ea7e66899469418f04f3ae0625545, type: 3}
-  - zone: 5
-    clip: {fileID: 8300000, guid: fa156608ed3913546ba4cba7933fee55, type: 3}
-  - zone: 0
-    clip: {fileID: 8300000, guid: 7a9184048db811546b3a3c6a0e868431, type: 3}
-  - zone: 1
-    clip: {fileID: 8300000, guid: 9c14d6f4f930594488a6a4d5b24878a3, type: 3}
-  - zone: 2
-    clip: {fileID: 8300000, guid: bd1cfdc6467e6d74e9d5b10d49f8156a, type: 3}
+  soundtrackClip: {fileID: 8300000, guid: cf284451a2ce2e34b8ca5cc67d57a0f1, type: 3}
+  soundtrackVolume: 0.5
   bacteriaDeathClip: {fileID: 8300000, guid: 7de468edcd97ed2448070917e424ee87, type: 3}
   bacteriaBornClip: {fileID: 8300000, guid: a4d0b6b6da5701a4ba1c27cfe0b0398e, type: 3}
+  bornPlayChance: 0.2
   bacteriaSoundCooldown: 0.5
   brushingClip: {fileID: 8300000, guid: 8cf4f624b0aa45e4bad699a7394b91f8, type: 3}
   brushingVolume: 0.7
@@ -849,7 +839,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 381e25b2bbdd23947b03ee4fae706ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fps: 8
+  fps: 21
 --- !u!212 &217063674
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -2143,11 +2133,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2131166440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.04, y: 0.02}
-  m_AnchorMax: {x: 0.96, y: 0.48}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 30}
+  m_SizeDelta: {x: 910, y: 250}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &535966378
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2195,13 +2185,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 72
+  m_fontSizeBase: 72
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 36
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -2213,7 +2203,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_enableWordWrapping: 1
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 3
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
@@ -2486,11 +2476,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2131166440}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.3, y: 0.45}
-  m_AnchorMax: {x: 0.7, y: 0.95}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0.5, y: 1}
+  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchoredPosition: {x: 0, y: -30}
+  m_SizeDelta: {x: 850, y: 750}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &649590312
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2654,9 +2644,6 @@ MonoBehaviour:
     - {fileID: 451520214749839690, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
     - {fileID: -8796896689215927202, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
     - {fileID: 3343178820239503410, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
-    - {fileID: 8927670840053795902, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
-    - {fileID: -1970116298176678218, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
-    - {fileID: 8833251706501583319, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
   - zone: 2
     zoneIndicator: {fileID: 21300000, guid: e238087ed12ed51488da54a3c92c1d01, type: 3}
     brushingFrames:
@@ -2726,9 +2713,6 @@ MonoBehaviour:
     - {fileID: 7058109056001115729, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
     - {fileID: 1273111883528661758, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
     - {fileID: 7493038851070613719, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
-    - {fileID: -1249279276825227751, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
-    - {fileID: -4914002426252803346, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
-    - {fileID: 1205174390528880850, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
   - zone: 4
     zoneIndicator: {fileID: 21300000, guid: 361c75da15582114aade915833c947eb, type: 3}
     brushingFrames:
@@ -2760,8 +2744,6 @@ MonoBehaviour:
     - {fileID: -1483110996177670543, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
     - {fileID: -6217272735047408100, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
     - {fileID: -5779467466239116835, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
-    - {fileID: -5596200952883438904, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
-    - {fileID: -4851048881075627344, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
   - zone: 5
     zoneIndicator: {fileID: 21300000, guid: e607b819461280042b892bbd5e2aed2d, type: 3}
     brushingFrames:
@@ -2793,8 +2775,6 @@ MonoBehaviour:
     - {fileID: -1632138456478532789, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
     - {fileID: 5878388829832702601, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
     - {fileID: -3246391677307816255, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
-    - {fileID: -3051422781328368067, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
-    - {fileID: -3160475541679983334, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
   - zone: 6
     zoneIndicator: {fileID: 21300000, guid: fd9abe49a4e925e4fa445783acad0554, type: 3}
     brushingFrames:
@@ -2826,8 +2806,6 @@ MonoBehaviour:
     - {fileID: -8781437038517575733, guid: a34084d10971b2c43845387cd6a07010, type: 3}
     - {fileID: 8584855544187884761, guid: a34084d10971b2c43845387cd6a07010, type: 3}
     - {fileID: -7662471076654424433, guid: a34084d10971b2c43845387cd6a07010, type: 3}
-    - {fileID: 244799937511550150, guid: a34084d10971b2c43845387cd6a07010, type: 3}
-    - {fileID: -8253852637520711008, guid: a34084d10971b2c43845387cd6a07010, type: 3}
   - zone: 7
     zoneIndicator: {fileID: 21300000, guid: 91a310de3ba477949bc77eced3e37aec, type: 3}
     brushingFrames:
@@ -2863,10 +2841,6 @@ MonoBehaviour:
     - {fileID: 4606566274893251256, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
     - {fileID: -733113447396665400, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
     - {fileID: -6967770858779785450, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -1150912250164990419, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -2203532568869893292, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -4069073658967628143, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -2347372972040756437, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
   - zone: 8
     zoneIndicator: {fileID: 21300000, guid: 73d33442a9e1b2a498a742ed48e46280, type: 3}
     brushingFrames:
@@ -2898,8 +2872,6 @@ MonoBehaviour:
     - {fileID: 971263995546803476, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
     - {fileID: -293930528889759871, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
     - {fileID: -5389837618644179156, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
-    - {fileID: -4240065362739245549, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
-    - {fileID: -5006490035236708762, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
   - zone: 9
     zoneIndicator: {fileID: 21300000, guid: c6f96dc36d0885d48aa24dfb40439b0b, type: 3}
     brushingFrames:
@@ -2944,7 +2916,6 @@ MonoBehaviour:
     - {fileID: -2601787176172531675, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
     - {fileID: 1892917475890570741, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
     - {fileID: 7505871368028796608, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
-    - {fileID: -1378599775872672265, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
   - zone: 10
     zoneIndicator: {fileID: 21300000, guid: dfd3085c759990e4d8a0e3e5d4eca86f, type: 3}
     brushingFrames:
@@ -3614,7 +3585,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 381e25b2bbdd23947b03ee4fae706ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fps: 8
+  fps: 21
 --- !u!222 &776209338
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6337,27 +6308,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sessionSteps:
   - zone: 0
-    duration: 20
-    instructionText: Limpia tus dientes superiores izquierdos!
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes inferiores izquierdos por fuera!"
   - zone: 1
-    duration: 20
-    instructionText: Limpia tus dientes superiores derechos!
-  - zone: 3
-    duration: 20
-    instructionText: Limpia tus dientes inferiores izquierdos!
-  - zone: 4
-    duration: 20
-    instructionText: Limpia tus dientes inferiores derechos!
-  - zone: 5
-    duration: 20
-    instructionText: Limpia tus dientes inferiores!
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes inferiores derechos por fuera!"
   - zone: 2
-    duration: 20
-    instructionText: Limpia tus dientes superiores!
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes superiores izquierdos por fuera!"
+  - zone: 3
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes superiores derechos por fuera!"
+  - zone: 4
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes inferiores izquierdos por dentro!"
+  - zone: 5
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes inferiores derechos por dentro!"
+  - zone: 6
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes superiores izquierdos por dentro!"
+  - zone: 7
+    duration: 18
+    instructionText: "\xA1Cepilla los dientes superiores derechos por dentro!"
+  - zone: 8
+    duration: 18
+    instructionText: "\xA1Cepilla la superficie de los dientes inferiores!"
+  - zone: 9
+    duration: 18
+    instructionText: "\xA1Cepilla la superficie de los dientes superiores!"
+  - zone: 10
+    duration: 18
+    instructionText: "\xA1Cepilla la lengua!"
   autoStart: 0
   bacteriaSpawner: {fileID: 1760943327}
-  totalTimeLimit: 180
-  zoneTransitionDuration: 2.5
+  totalTimeLimit: 198
+  zoneTransitionDuration: 3
   onStepChangedUnity:
     m_PersistentCalls:
       m_Calls: []
@@ -6506,7 +6492,7 @@ RectTransform:
   m_GameObject: {fileID: 1567019870}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1944943402}
@@ -6604,9 +6590,6 @@ MonoBehaviour:
     - {fileID: 451520214749839690, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
     - {fileID: -8796896689215927202, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
     - {fileID: 3343178820239503410, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
-    - {fileID: 8927670840053795902, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
-    - {fileID: -1970116298176678218, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
-    - {fileID: 8833251706501583319, guid: bd89e52c9e8b3c84398c49e6e453d421, type: 3}
   - zone: 2
     zoneIndicator: {fileID: 21300000, guid: e238087ed12ed51488da54a3c92c1d01, type: 3}
     brushingFrames:
@@ -6676,9 +6659,6 @@ MonoBehaviour:
     - {fileID: 7058109056001115729, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
     - {fileID: 1273111883528661758, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
     - {fileID: 7493038851070613719, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
-    - {fileID: -1249279276825227751, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
-    - {fileID: -4914002426252803346, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
-    - {fileID: 1205174390528880850, guid: 104f60d927a30df4bb2e1ce16b167304, type: 3}
   - zone: 4
     zoneIndicator: {fileID: 21300000, guid: 361c75da15582114aade915833c947eb, type: 3}
     brushingFrames:
@@ -6710,8 +6690,6 @@ MonoBehaviour:
     - {fileID: -1483110996177670543, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
     - {fileID: -6217272735047408100, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
     - {fileID: -5779467466239116835, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
-    - {fileID: -5596200952883438904, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
-    - {fileID: -4851048881075627344, guid: e7d2f5e5d90b0ea428b93acb54a18ff5, type: 3}
   - zone: 5
     zoneIndicator: {fileID: 21300000, guid: e607b819461280042b892bbd5e2aed2d, type: 3}
     brushingFrames:
@@ -6743,8 +6721,6 @@ MonoBehaviour:
     - {fileID: -1632138456478532789, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
     - {fileID: 5878388829832702601, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
     - {fileID: -3246391677307816255, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
-    - {fileID: -3051422781328368067, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
-    - {fileID: -3160475541679983334, guid: 34fabbd14d6c5b74081d2339cde707b0, type: 3}
   - zone: 6
     zoneIndicator: {fileID: 21300000, guid: fd9abe49a4e925e4fa445783acad0554, type: 3}
     brushingFrames:
@@ -6776,8 +6752,6 @@ MonoBehaviour:
     - {fileID: -8781437038517575733, guid: a34084d10971b2c43845387cd6a07010, type: 3}
     - {fileID: 8584855544187884761, guid: a34084d10971b2c43845387cd6a07010, type: 3}
     - {fileID: -7662471076654424433, guid: a34084d10971b2c43845387cd6a07010, type: 3}
-    - {fileID: 244799937511550150, guid: a34084d10971b2c43845387cd6a07010, type: 3}
-    - {fileID: -8253852637520711008, guid: a34084d10971b2c43845387cd6a07010, type: 3}
   - zone: 7
     zoneIndicator: {fileID: 21300000, guid: 91a310de3ba477949bc77eced3e37aec, type: 3}
     brushingFrames:
@@ -6813,10 +6787,6 @@ MonoBehaviour:
     - {fileID: 4606566274893251256, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
     - {fileID: -733113447396665400, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
     - {fileID: -6967770858779785450, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -1150912250164990419, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -2203532568869893292, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -4069073658967628143, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
-    - {fileID: -2347372972040756437, guid: 6967ec933150e1944b1d5b5bdc27695b, type: 3}
   - zone: 8
     zoneIndicator: {fileID: 21300000, guid: 73d33442a9e1b2a498a742ed48e46280, type: 3}
     brushingFrames:
@@ -6848,8 +6818,6 @@ MonoBehaviour:
     - {fileID: 971263995546803476, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
     - {fileID: -293930528889759871, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
     - {fileID: -5389837618644179156, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
-    - {fileID: -4240065362739245549, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
-    - {fileID: -5006490035236708762, guid: 4da48eea425fb0d488db69809c2dd480, type: 3}
   - zone: 9
     zoneIndicator: {fileID: 21300000, guid: c6f96dc36d0885d48aa24dfb40439b0b, type: 3}
     brushingFrames:
@@ -6894,7 +6862,6 @@ MonoBehaviour:
     - {fileID: -2601787176172531675, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
     - {fileID: 1892917475890570741, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
     - {fileID: 7505871368028796608, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
-    - {fileID: -1378599775872672265, guid: ed85d4f5e969bf44d97c04e8a107de80, type: 3}
   - zone: 10
     zoneIndicator: {fileID: 21300000, guid: dfd3085c759990e4d8a0e3e5d4eca86f, type: 3}
     brushingFrames:
@@ -6925,7 +6892,7 @@ MonoBehaviour:
     - {fileID: -2276416893237028303, guid: 676f366f980e9194fb477be68156e821, type: 3}
   zoneIndicatorDisplayTime: 1.5
   alertThresholdSeconds: 28
-  animationFps: 8
+  animationFps: 21
   alertMessages:
   - "\xA1Sigue cepillando!"
   - "\xA1No pares, casi terminas!"
@@ -7490,10 +7457,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bacteriaPrefab: {fileID: 4848965092817389470, guid: 1d5da33c1f103b845abd4ba79eba74d7, type: 3}
   sessionManager: {fileID: 1446861475}
-  bacteriaPerZone: 20
-  spawnRadius: 0.002
-  surfaceDistance: 0.003
-  activeZoneRampDuration: 12
+  bacteriaPerZone: 18
+  spawnRadius: 0.004
+  surfaceDistance: 0.015
+  activeZoneSpawnWindow: 13
   activeZoneMaxSpawnsPerFrame: 4
 --- !u!4 &1760943328
 Transform:
@@ -8017,7 +7984,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 381e25b2bbdd23947b03ee4fae706ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fps: 8
+  fps: 21
 --- !u!222 &1944943401
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8834,10 +8801,10 @@ RectTransform:
   - {fileID: 535966377}
   m_Father: {fileID: 677950339}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.12, y: 0.33}
-  m_AnchorMax: {x: 0.88, y: 0.67}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 950, y: 1100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2131166441
 MonoBehaviour:
