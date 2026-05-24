@@ -70,6 +70,9 @@ public class CameraTestInput : MonoBehaviour
     [Header("Instruction Panel")]
     public InstructionPanelUI instructionPanel;
 
+    /// <summary>True cuando el jugador ya inició y la partida no ha terminado (permite pausar).</summary>
+    public bool CanPause => gameStarted && !gameFinished;
+
     private bool tongueSequenceStarted;
     private bool gameStarted;
     private bool gameFinished;
@@ -658,6 +661,7 @@ public class CameraTestInput : MonoBehaviour
             return;
 
         gameFinished = true;
+        BrushingPauseManager.EnsureUnpaused();
         StartCoroutine(FinishGameSequence());
     }
 
@@ -779,4 +783,4 @@ public class CameraTestInput : MonoBehaviour
     }
 
 }
-
+
