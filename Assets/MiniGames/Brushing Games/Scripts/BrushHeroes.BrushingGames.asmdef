@@ -3,7 +3,8 @@
     "rootNamespace": "",
     "references": [
         "Unity.TextMeshPro",
-        "UnityEngine.UI"
+        "UnityEngine.UI",
+        "BrushHeroes.PlayerData"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
