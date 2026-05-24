@@ -105,18 +105,10 @@ public class VirtualBrushController : MonoBehaviour
 
     void TryCleanBacteria2D()
     {
-        if (mouthZoneManager == null)
-            mouthZoneManager = FindObjectOfType<MouthZoneManager>();
-
-        Transform zone = mouthZoneManager != null
-            ? mouthZoneManager.GetZoneTransform(sessionManager.CurrentZone)
-            : null;
-
-        if (zone == null) return;
-
+        // World-space proximity test: zones now span multiple reference points, so a single
+        // zone-local 2D space no longer applies. The brush still only contributes score in
+        // the active zone — ScoreManager.RegisterCleanResult decides correct vs. wrong zone.
         Vector3 bristlesWorld = transform.position + transform.up * bristlesOffsetY;
-        Vector3 brushLocal  = zone.InverseTransformPoint(bristlesWorld);
-        Vector2 brushPos2D  = new Vector2(brushLocal.x, brushLocal.y);
 
         MouthZone targetZone = sessionManager.CurrentZone;
         bool targetStillHasWork = bacteriaSpawner != null &&
@@ -129,10 +121,7 @@ public class VirtualBrushController : MonoBehaviour
             GameObject bacteria = bacteriaObjects[i];
             if (bacteria == null) continue;
 
-            Vector3 bacteriaLocal = zone.InverseTransformPoint(bacteria.transform.position);
-            Vector2 bacteriaPos2D = new Vector2(bacteriaLocal.x, bacteriaLocal.y);
-
-            if (Vector2.Distance(brushPos2D, bacteriaPos2D) < cleaningRadius)
+            if (Vector3.Distance(bacteria.transform.position, bristlesWorld) < cleaningRadius)
             {
                 IsCleaning = true;
                 Bacteria cleanable = bacteria.GetComponentInChildren<Bacteria>(true);
