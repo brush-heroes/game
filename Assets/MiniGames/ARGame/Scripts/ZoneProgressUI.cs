@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Shows 6 dot indicators in the HUD representing the 6 mouth zones.
+// Shows one dot per mouth zone in the HUD (11 zones in current configuration).
 // Green = completed, yellow = active, gray = pending.
 public class ZoneProgressUI : MonoBehaviour
 {
     [SerializeField] SessionManager sessionManager;
-    [Tooltip("6 Image dots in zone order (UpperLeft, UpperRight, FrontUpper, LowerLeft, LowerRight, FrontLower)")]
+    [Tooltip("One Image dot per zone, in session step order.")]
     [SerializeField] Image[] dots;
 
     [SerializeField] Color completedColor = new Color(0.20f, 0.85f, 0.20f, 1f);
@@ -14,7 +14,7 @@ public class ZoneProgressUI : MonoBehaviour
     [SerializeField] Color pendingColor   = new Color(0.35f, 0.35f, 0.35f, 0.55f);
 
     int _currentStep = -1;
-    readonly bool[] _completed = new bool[6];
+    bool[] _completed;
 
     void OnEnable()
     {
@@ -36,14 +36,19 @@ public class ZoneProgressUI : MonoBehaviour
 
     void HandleStarted()
     {
+        // Size the completion tracker to the number of dots wired in the inspector.
+        int len = dots != null ? dots.Length : 0;
+        if (_completed == null || _completed.Length != len)
+            _completed = new bool[len];
+        else
+            System.Array.Clear(_completed, 0, _completed.Length);
         _currentStep = 0;
-        System.Array.Clear(_completed, 0, _completed.Length);
         Refresh();
     }
 
     void HandleStepChanged(SessionStep step, int stepIndex)
     {
-        if (_currentStep >= 0 && _currentStep < _completed.Length)
+        if (_completed != null && _currentStep >= 0 && _currentStep < _completed.Length)
             _completed[_currentStep] = true;
         _currentStep = stepIndex;
         Refresh();
@@ -51,7 +56,7 @@ public class ZoneProgressUI : MonoBehaviour
 
     void HandleEnded()
     {
-        if (_currentStep >= 0 && _currentStep < _completed.Length)
+        if (_completed != null && _currentStep >= 0 && _currentStep < _completed.Length)
             _completed[_currentStep] = true;
         _currentStep = -1;
         Refresh();
@@ -69,7 +74,7 @@ public class ZoneProgressUI : MonoBehaviour
         for (int i = 0; i < dots.Length; i++)
         {
             if (dots[i] == null) continue;
-            if (i < _completed.Length && _completed[i])
+            if (_completed != null && i < _completed.Length && _completed[i])
                 dots[i].color = completedColor;
             else if (i == _currentStep)
                 dots[i].color = activeColor;

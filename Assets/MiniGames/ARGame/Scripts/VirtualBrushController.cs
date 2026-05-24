@@ -105,18 +105,17 @@ public class VirtualBrushController : MonoBehaviour
 
     void TryCleanBacteria2D()
     {
-        if (mouthZoneManager == null)
-            mouthZoneManager = FindObjectOfType<MouthZoneManager>();
-
-        Transform zone = mouthZoneManager != null
-            ? mouthZoneManager.GetZoneTransform(sessionManager.CurrentZone)
-            : null;
-
-        if (zone == null) return;
+        // The brush moves on the camera-facing plane (touch input lives in screen space),
+        // while bacteria sit on the face surface — which is offset in depth by `surfaceDistance`.
+        // A pure 3D world-space distance check fails because the brush is always at finger
+        // depth (~30 cm from camera) and bacteria are a few cm closer or further. We project
+        // both positions onto the plane perpendicular to the camera forward axis so only the
+        // on-screen distance matters, which matches what the player perceives.
+        Camera cam = Camera.main;
+        if (cam == null) return;
 
         Vector3 bristlesWorld = transform.position + transform.up * bristlesOffsetY;
-        Vector3 brushLocal  = zone.InverseTransformPoint(bristlesWorld);
-        Vector2 brushPos2D  = new Vector2(brushLocal.x, brushLocal.y);
+        Vector3 camForward    = cam.transform.forward;
 
         MouthZone targetZone = sessionManager.CurrentZone;
         bool targetStillHasWork = bacteriaSpawner != null &&
@@ -129,10 +128,11 @@ public class VirtualBrushController : MonoBehaviour
             GameObject bacteria = bacteriaObjects[i];
             if (bacteria == null) continue;
 
-            Vector3 bacteriaLocal = zone.InverseTransformPoint(bacteria.transform.position);
-            Vector2 bacteriaPos2D = new Vector2(bacteriaLocal.x, bacteriaLocal.y);
+            // Flatten the world delta onto the camera-facing plane (ignores depth).
+            Vector3 delta = bacteria.transform.position - bristlesWorld;
+            Vector3 flat  = Vector3.ProjectOnPlane(delta, camForward);
 
-            if (Vector2.Distance(brushPos2D, bacteriaPos2D) < cleaningRadius)
+            if (flat.sqrMagnitude < cleaningRadius * cleaningRadius)
             {
                 IsCleaning = true;
                 Bacteria cleanable = bacteria.GetComponentInChildren<Bacteria>(true);
