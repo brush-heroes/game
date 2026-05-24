@@ -39,7 +39,7 @@ public class ZoneNotificationUI : MonoBehaviour
     {
         ZoneGuideData data = FindZoneData(nextStep.zone);
         if (zoneImage != null) zoneImage.sprite = data.zoneIndicator;
-        if (zoneText  != null) zoneText.text = "Siguiente zona:\n<b>" + GetZoneName(nextStep.zone) + "</b>";
+        if (zoneText  != null) zoneText.text = GetZoneName(nextStep.zone);
         StopAllCoroutines();
         StartCoroutine(FadeIn());
     }
@@ -88,16 +88,16 @@ public class ZoneNotificationUI : MonoBehaviour
 
     static string GetZoneName(MouthZone zone) => zone switch
     {
-        MouthZone.LowerExteriorLeft  => "Inferior izquierda — exterior",
-        MouthZone.LowerExteriorRight => "Inferior derecha — exterior",
-        MouthZone.UpperExteriorLeft  => "Superior izquierda — exterior",
-        MouthZone.UpperExteriorRight => "Superior derecha — exterior",
-        MouthZone.LowerInteriorLeft  => "Inferior izquierda — interior",
-        MouthZone.LowerInteriorRight => "Inferior derecha — interior",
-        MouthZone.UpperInteriorLeft  => "Superior izquierda — interior",
-        MouthZone.UpperInteriorRight => "Superior derecha — interior",
-        MouthZone.LowerSurface       => "Superficie inferior",
-        MouthZone.UpperSurface       => "Superficie superior",
+        MouthZone.LowerExteriorLeft  => "Dientes inferiores izquierdos por fuera",
+        MouthZone.LowerExteriorRight => "Dientes inferiores derechos por fuera",
+        MouthZone.UpperExteriorLeft  => "Dientes superiores izquierdos por fuera",
+        MouthZone.UpperExteriorRight => "Dientes superiores derechos por fuera",
+        MouthZone.LowerInteriorLeft  => "Dientes inferiores izquierdos por dentro",
+        MouthZone.LowerInteriorRight => "Dientes inferiores derechos por dentro",
+        MouthZone.UpperInteriorLeft  => "Dientes superiores izquierdos por dentro",
+        MouthZone.UpperInteriorRight => "Dientes superiores derechos por dentro",
+        MouthZone.LowerSurface       => "Superficie de los dientes inferiores",
+        MouthZone.UpperSurface       => "Superficie de los dientes superiores",
         MouthZone.Tongue             => "Lengua",
         _ => zone.ToString()
     };

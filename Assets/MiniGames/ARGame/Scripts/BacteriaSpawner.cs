@@ -24,19 +24,17 @@ public class BacteriaSpawner : MonoBehaviour
     [SerializeField] private int bacteriaPerZone = 10;
 
     [Header("Spawn Area")]
-    [Tooltip("World-space radius around each reference point where bacteria may appear. " +
-             "Should be SMALLER than the distance between adjacent reference points of the same zone, " +
-             "otherwise bacteria from different points overlap and look bunched.")]
-    [SerializeField] float spawnRadius = 0.002f;
+    [Tooltip("World-space radius around each reference point where bacteria may appear.")]
+    [SerializeField] float spawnRadius = 0.008f;
 
     [Tooltip("World-space offset along each reference point's forward axis. Bacteria are placed " +
-             "this distance in front of the mouth surface. Keep it small (a few mm) so bacteria " +
-             "sit on the face instead of floating in front of it.")]
-    [SerializeField] float surfaceDistance = 0.003f;
+             "this distance in front of the mouth surface so they sit on the teeth.")]
+    [SerializeField] float surfaceDistance = 0.015f;
 
     [Header("Active zone pacing")]
-    [Tooltip("While a zone is the current brushing step, it also fills on this clock so it feels urgent even if the global timeline was only halfway.")]
-    [SerializeField] float activeZoneRampDuration = 12f;
+    [Tooltip("Seconds the active zone keeps spawning bacteria before stopping. Should be shorter " +
+             "than the step duration so the player has time to finish brushing the last spawns.")]
+    [SerializeField] float activeZoneSpawnWindow = 13f;
     [Tooltip("How many bacteria the current step's zone may spawn per frame when catching up.")]
     [SerializeField] int activeZoneMaxSpawnsPerFrame = 4;
 
@@ -88,6 +86,10 @@ public class BacteriaSpawner : MonoBehaviour
     void OnSessionStepChanged(SessionStep step, int stepIndex)
     {
         secondsIntoCurrentStep = 0f;
+        // When the zone changes, any bacteria still alive from the previous zone simply
+        // disappear (they don't count as cleaned and don't award points). The current
+        // zone is the one matching `step.zone`; bacteria in any OTHER zone are stale.
+        ClearBacteriaOutsideZone(step.zone);
         RefreshBacteriaTargetHighlights();
     }
 
@@ -153,20 +155,7 @@ public class BacteriaSpawner : MonoBehaviour
 
             zones.Add(zone, data);
 
-            // Log the world positions of every reference point so the user can verify the
-            // mouth zones are actually distributed (and not collapsed onto the FacePrefab origin).
-            var positions = new System.Text.StringBuilder();
-            if (data.transforms != null)
-            {
-                for (int i = 0; i < data.transforms.Length; i++)
-                {
-                    Transform t = data.transforms[i];
-                    if (t == null) { positions.Append($"[{i}]=null "); continue; }
-                    Vector3 p = t.position;
-                    positions.Append($"[{i}]={t.name}@({p.x:F3},{p.y:F3},{p.z:F3}) ");
-                }
-            }
-            Debug.Log($"[BacteriaSpawner] Initialized zone: {zone} with {data.transforms?.Length ?? 0} points → {positions}");
+            Debug.Log($"[BacteriaSpawner] Initialized zone: {zone} with {data.transforms?.Length ?? 0} reference points");
 
             index++;
         }
@@ -200,62 +189,39 @@ public class BacteriaSpawner : MonoBehaviour
 
         if (bacteriaPrefab == null || zones.Count == 0)
             return;
+        // Don't spawn during the sign-phase transition between zones.
+        if (sessionManager.IsInTransition) return;
 
         sessionTimer += Time.deltaTime;
         secondsIntoCurrentStep += Time.deltaTime;
 
+        // Only the ACTIVE zone spawns bacteria, and only for the first `activeZoneSpawnWindow`
+        // seconds of the step. The remaining seconds of the zone are time for the player to
+        // catch up and clean what has already been spawned.
         MouthZone activeZone = sessionManager.CurrentZone;
+        if (!zones.TryGetValue(activeZone, out ZoneData data)) return;
+        if (data.transforms == null || data.transforms.Length == 0) return;
 
-        foreach (var kvp in zones)
+        data.isFullySpawned = data.currentCount >= data.maxCount;
+        if (data.currentCount >= data.maxCount) return;
+
+        int expectedCount = ActiveZoneExpectedCount(data);
+        expectedCount = Mathf.Min(expectedCount, data.maxCount);
+
+        int budget = Mathf.Max(1, activeZoneMaxSpawnsPerFrame);
+        int spawnedBurst = 0;
+        while (data.currentCount < expectedCount && spawnedBurst < budget)
         {
-            MouthZone zone = kvp.Key;
-            ZoneData data = kvp.Value;
-
-            data.isFullySpawned = data.currentCount >= data.maxCount;
-
-            if (data.currentCount >= data.maxCount)
-                continue;
-
-            if (data.transforms == null || data.transforms.Length == 0)
-                continue;
-
-            int expectedCount = GetExpectedSpawnCountForZone(data, zone == activeZone);
-            expectedCount = Mathf.Min(expectedCount, data.maxCount);
-
-            bool isActiveZone = zone == activeZone;
-            int budget = isActiveZone ? Mathf.Max(1, activeZoneMaxSpawnsPerFrame) : 1;
-            int spawnedBurst = 0;
-            while (data.currentCount < expectedCount && spawnedBurst < budget)
-            {
-                SpawnBacteriaInZone(data, zone, activeZone);
-                spawnedBurst++;
-            }
+            SpawnBacteriaInZone(data, activeZone, activeZone);
+            spawnedBurst++;
         }
     }
 
-    static int BackgroundExpectedCount(ZoneData data, float sessionTimer)
+    int ActiveZoneExpectedCount(ZoneData data)
     {
-        float p = Mathf.Clamp01(sessionTimer / data.targetFillTime);
-        if (p >= 1f)
-            return data.maxCount;
+        float window = Mathf.Max(0.01f, activeZoneSpawnWindow);
+        float p = Mathf.Clamp01(secondsIntoCurrentStep / window);
         return Mathf.FloorToInt(p * data.maxCount);
-    }
-
-    int FocusExpectedCountForActiveStep(ZoneData data)
-    {
-        float dur = Mathf.Max(0.01f, activeZoneRampDuration);
-        float p = Mathf.Clamp01(secondsIntoCurrentStep / dur);
-        if (p >= 1f)
-            return data.maxCount;
-        return Mathf.FloorToInt(p * data.maxCount);
-    }
-
-    int GetExpectedSpawnCountForZone(ZoneData data, bool isCurrentStepZone)
-    {
-        int background = BackgroundExpectedCount(data, sessionTimer);
-        if (!isCurrentStepZone)
-            return background;
-        return Mathf.Max(background, FocusExpectedCountForActiveStep(data));
     }
 
     void RefreshBacteriaTargetHighlights()
@@ -299,8 +265,10 @@ public class BacteriaSpawner : MonoBehaviour
 
         b.Initialize(this, zone);
 
-        // Surface and tongue zones cover wider areas — keep the per-point radius circular.
-        Vector2 random2D = UnityEngine.Random.insideUnitCircle * spawnRadius;
+        // 2:1 horizontal-to-vertical oval around each reference point. The teeth arch is wider
+        // than it is tall, so an oval distribution feels more natural than a circular one.
+        Vector2 unitCircle = UnityEngine.Random.insideUnitCircle;
+        Vector2 random2D = new Vector2(unitCircle.x * spawnRadius * 2f, unitCircle.y * spawnRadius);
 
         Vector3 worldPosition =
             anchor.position +
@@ -495,6 +463,37 @@ public class BacteriaSpawner : MonoBehaviour
 
         Debug.Log($"[BacteriaSpawner] Restored {restored} bacteria.");
         savedBacteriaState.Clear();
+    }
+
+    /// <summary>
+    /// Removes (without scoring) every bacteria not belonging to <paramref name="keepZone"/>.
+    /// Called on zone change so leftover bacteria from previous zones disappear and don't
+    /// keep accumulating across the session.
+    /// </summary>
+    void ClearBacteriaOutsideZone(MouthZone keepZone)
+    {
+        sessionClearInProgress = true;
+        for (int i = spawnedBacteria.Count - 1; i >= 0; i--)
+        {
+            GameObject go = spawnedBacteria[i];
+            if (go == null) { spawnedBacteria.RemoveAt(i); continue; }
+            Bacteria b = go.GetComponentInChildren<Bacteria>(true);
+            if (b == null) { Destroy(go); spawnedBacteria.RemoveAt(i); continue; }
+            if (b.Zone == keepZone) continue;
+
+            Destroy(go);
+            spawnedBacteria.RemoveAt(i);
+        }
+        // Reset counters for non-keep zones so future bacteria can spawn fresh (we don't
+        // re-enter previous zones in the current flow, but this keeps state consistent).
+        foreach (var kv in zones)
+        {
+            if (kv.Key == keepZone) continue;
+            kv.Value.currentCount = 0;
+            kv.Value.aliveCount = 0;
+            kv.Value.isFullySpawned = false;
+        }
+        sessionClearInProgress = false;
     }
 
     void ClearSpawnedBacteria()

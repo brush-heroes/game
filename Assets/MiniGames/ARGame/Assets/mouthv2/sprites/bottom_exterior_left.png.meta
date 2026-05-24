@@ -44,8 +44,8 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -110,223 +110,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bottom_exterior_left_00
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 992
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3d7694ea85d13c040800000000000000
-      internalID: 4666605905604339667
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_01
-      rect:
-        serializedVersion: 2
-        x: 341
-        y: 992
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5db71c2f9fd3ec310800000000000000
-      internalID: 1427146275651943381
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_02
-      rect:
-        serializedVersion: 2
-        x: 682
-        y: 992
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d56ccdd3a6ed5a5c0800000000000000
-      internalID: -4204710129194711459
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_03
-      rect:
-        serializedVersion: 2
-        x: 1023
-        y: 992
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9801288f2605ccd20800000000000000
-      internalID: 3300101012962021513
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_04
-      rect:
-        serializedVersion: 2
-        x: 1364
-        y: 992
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d487faaf57a2b02d0800000000000000
-      internalID: -3311506414795524019
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_05
-      rect:
-        serializedVersion: 2
-        x: 1705
-        y: 992
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 84170fd62013d2f80800000000000000
-      internalID: -8129787865829707448
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_06
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 744
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1f9ec50df112adb20800000000000000
-      internalID: 3159874509077277169
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_07
-      rect:
-        serializedVersion: 2
-        x: 341
-        y: 744
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9b463683e8fe19d00800000000000000
-      internalID: 977825988226540729
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_08
-      rect:
-        serializedVersion: 2
-        x: 682
-        y: 744
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ecbf14c69d2127df0800000000000000
-      internalID: -184063909735302194
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bottom_exterior_left_09
-      rect:
-        serializedVersion: 2
-        x: 1023
-        y: 744
-        width: 341
-        height: 248
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e06021adb322dd560800000000000000
-      internalID: 7340060608140805646
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: bottom_exterior_left_10
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 744
-        width: 341
-        height: 248
+        x: 1600
+        y: 873
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -344,10 +134,10 @@ TextureImporter:
       name: bottom_exterior_left_11
       rect:
         serializedVersion: 2
-        x: 1705
-        y: 744
-        width: 341
-        height: 248
+        x: 2000
+        y: 873
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -366,9 +156,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 496
-        width: 341
-        height: 248
+        y: 582
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -386,10 +176,10 @@ TextureImporter:
       name: bottom_exterior_left_13
       rect:
         serializedVersion: 2
-        x: 341
-        y: 496
-        width: 341
-        height: 248
+        x: 400
+        y: 582
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -407,10 +197,10 @@ TextureImporter:
       name: bottom_exterior_left_14
       rect:
         serializedVersion: 2
-        x: 682
-        y: 496
-        width: 341
-        height: 248
+        x: 800
+        y: 582
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -428,10 +218,10 @@ TextureImporter:
       name: bottom_exterior_left_15
       rect:
         serializedVersion: 2
-        x: 1023
-        y: 496
-        width: 341
-        height: 248
+        x: 1200
+        y: 582
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -449,10 +239,10 @@ TextureImporter:
       name: bottom_exterior_left_16
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 496
-        width: 341
-        height: 248
+        x: 1600
+        y: 582
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -470,10 +260,10 @@ TextureImporter:
       name: bottom_exterior_left_17
       rect:
         serializedVersion: 2
-        x: 1705
-        y: 496
-        width: 341
-        height: 248
+        x: 2000
+        y: 582
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -492,9 +282,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 248
-        width: 341
-        height: 248
+        y: 291
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -512,10 +302,10 @@ TextureImporter:
       name: bottom_exterior_left_19
       rect:
         serializedVersion: 2
-        x: 341
-        y: 248
-        width: 341
-        height: 248
+        x: 400
+        y: 291
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -533,10 +323,10 @@ TextureImporter:
       name: bottom_exterior_left_20
       rect:
         serializedVersion: 2
-        x: 682
-        y: 248
-        width: 341
-        height: 248
+        x: 800
+        y: 291
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -554,10 +344,10 @@ TextureImporter:
       name: bottom_exterior_left_21
       rect:
         serializedVersion: 2
-        x: 1023
-        y: 248
-        width: 341
-        height: 248
+        x: 1200
+        y: 291
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -575,10 +365,10 @@ TextureImporter:
       name: bottom_exterior_left_22
       rect:
         serializedVersion: 2
-        x: 1364
-        y: 248
-        width: 341
-        height: 248
+        x: 1600
+        y: 291
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -596,10 +386,10 @@ TextureImporter:
       name: bottom_exterior_left_23
       rect:
         serializedVersion: 2
-        x: 1705
-        y: 248
-        width: 341
-        height: 248
+        x: 2000
+        y: 291
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -619,8 +409,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 341
-        height: 248
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -638,10 +428,10 @@ TextureImporter:
       name: bottom_exterior_left_25
       rect:
         serializedVersion: 2
-        x: 341
+        x: 400
         y: 0
-        width: 341
-        height: 248
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -659,10 +449,10 @@ TextureImporter:
       name: bottom_exterior_left_26
       rect:
         serializedVersion: 2
-        x: 682
+        x: 800
         y: 0
-        width: 341
-        height: 248
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -680,10 +470,10 @@ TextureImporter:
       name: bottom_exterior_left_27
       rect:
         serializedVersion: 2
-        x: 1023
+        x: 1200
         y: 0
-        width: 341
-        height: 248
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -701,10 +491,10 @@ TextureImporter:
       name: bottom_exterior_left_28
       rect:
         serializedVersion: 2
-        x: 1364
+        x: 1600
         y: 0
-        width: 341
-        height: 248
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -722,10 +512,10 @@ TextureImporter:
       name: bottom_exterior_left_29
       rect:
         serializedVersion: 2
-        x: 1705
+        x: 2000
         y: 0
-        width: 341
-        height: 248
+        width: 400.33334
+        height: 291
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -735,6 +525,216 @@ TextureImporter:
       bones: []
       spriteID: fc17ec843456c3fb0800000000000000
       internalID: -4666743774203973169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1164
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fa5ef634286f0349a1032bd46468fb5
+      internalID: 1700136700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_1
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1164
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc9508dd8158da64c879ccb238dbdbee
+      internalID: -811328642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1164
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51896d7c281c2d14dbc800854d3b938a
+      internalID: 1616215190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_3
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1164
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e67988575036e6d4380e83a6012b5f43
+      internalID: 2051715828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_4
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1164
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3193e2e2de060c419c89437b2b4d440
+      internalID: -2131769386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_5
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 1164
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33e05860ee90a924e90b26014d1499ee
+      internalID: -2143766997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 873
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49e370dcbc6b46b49aa14749b2738f99
+      internalID: -338591479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_7
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 873
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5a4de5edd00d14b8aa1b5dfddca094
+      internalID: -583574777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_8
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 873
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a5612865bbf62f42aa91bd0907e4aec
+      internalID: -1771546780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bottom_exterior_left_9
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 873
+        width: 400.33334
+        height: 291
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bd9c1ba83402f44bb7db3226496ed1a
+      internalID: -915496912
       vertices: []
       indices: 
       edges: []
@@ -750,16 +750,8 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      bottom_exterior_left_00: 4666605905604339667
-      bottom_exterior_left_01: 1427146275651943381
-      bottom_exterior_left_02: -4204710129194711459
-      bottom_exterior_left_03: 3300101012962021513
-      bottom_exterior_left_04: -3311506414795524019
-      bottom_exterior_left_05: -8129787865829707448
-      bottom_exterior_left_06: 3159874509077277169
-      bottom_exterior_left_07: 977825988226540729
-      bottom_exterior_left_08: -184063909735302194
-      bottom_exterior_left_09: 7340060608140805646
+      bottom_exterior_left_0: 1700136700
+      bottom_exterior_left_1: -811328642
       bottom_exterior_left_10: 5651861395575943632
       bottom_exterior_left_11: -6244524302174990781
       bottom_exterior_left_12: -6568928954004017956
@@ -770,6 +762,7 @@ TextureImporter:
       bottom_exterior_left_17: -5417778805007721351
       bottom_exterior_left_18: 8594377728371631867
       bottom_exterior_left_19: -232627510436677770
+      bottom_exterior_left_2: 1616215190
       bottom_exterior_left_20: 2234848009495979883
       bottom_exterior_left_21: -5156953330371608651
       bottom_exterior_left_22: 8453479705218720328
@@ -780,6 +773,13 @@ TextureImporter:
       bottom_exterior_left_27: 6341242197725202895
       bottom_exterior_left_28: -4201665039537309880
       bottom_exterior_left_29: -4666743774203973169
+      bottom_exterior_left_3: 2051715828
+      bottom_exterior_left_4: -2131769386
+      bottom_exterior_left_5: -2143766997
+      bottom_exterior_left_6: -338591479
+      bottom_exterior_left_7: -583574777
+      bottom_exterior_left_8: -1771546780
+      bottom_exterior_left_9: -915496912
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
