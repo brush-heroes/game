@@ -103,15 +103,14 @@ public class ARGameUISetup6
         SetRef(so, "bacteriaBornClip",  LoadClip("bacteria_born.mp3"));
         SetRef(so, "brushingClip",      LoadClip("brushing.mp3"));
 
-        // Zone sounds array
+        // Zone sounds array — mapped to the new 11-zone enum. Audio files for the new
+        // interior/surface/tongue zones may not exist; LoadClip returns null in that case.
         var entries = new (MouthZone zone, string file)[]
         {
-            (MouthZone.LowerRight, "lower_right.mp3"),
-            (MouthZone.LowerLeft,  "lower_left.mp3"),
-            (MouthZone.FrontLower, "lower_front.mp3"),
-            (MouthZone.UpperLeft,  "upper_left.mp3"),
-            (MouthZone.UpperRight, "upper_right.mp3"),
-            (MouthZone.FrontUpper, "upper_front.mp3"),
+            (MouthZone.LowerExteriorRight, "lower_right.mp3"),
+            (MouthZone.LowerExteriorLeft,  "lower_left.mp3"),
+            (MouthZone.UpperExteriorLeft,  "upper_left.mp3"),
+            (MouthZone.UpperExteriorRight, "upper_right.mp3"),
         };
 
         var arr = so.FindProperty("zoneSounds");

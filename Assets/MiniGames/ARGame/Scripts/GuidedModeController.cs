@@ -29,7 +29,7 @@ public class GuidedModeController : MonoBehaviour
     [SerializeField] float headOffsetY = 0.04f;
 
     [Header("Timing")]
-    [SerializeField] float secondsPerZone = 20f;
+    [SerializeField] float secondsPerZone = 18f;
 
     bool _active;
     Coroutine _killRoutine;
@@ -105,10 +105,43 @@ public class GuidedModeController : MonoBehaviour
         float xOff = Mathf.Sin(Time.time * horizontalFrequency) * horizontalAmplitude;
         float yOff = Mathf.Sin(Time.time * verticalFrequency + 1.0f) * verticalAmplitude;
 
-        Transform zoneT = mouthZoneManager.GetZoneTransform(sessionManager.CurrentZone);
-        if (zoneT != null)
-            _guidedBrush.transform.position =
-                zoneT.position + zoneT.right * xOff + zoneT.up * (yOff - headOffsetY);
+        // Multi-point zones: smoothly traverse the zone's reference points so the brush is
+        // seen visiting the whole area. Single-point zones collapse to the trivial case.
+        Transform[] points = mouthZoneManager.GetTransformsForZone(sessionManager.CurrentZone);
+        if (points == null || points.Length == 0) return;
+
+        Vector3 centerPos;
+        Vector3 rightVec;
+        Vector3 upVec;
+
+        if (points.Length == 1)
+        {
+            Transform t = points[0];
+            if (t == null) return;
+            centerPos = t.position;
+            rightVec  = t.right;
+            upVec     = t.up;
+        }
+        else
+        {
+            // Cycle through all reference points over `secondsPerZone` seconds.
+            float cycleSeconds = Mathf.Max(1f, secondsPerZone);
+            float phase = (Time.time / cycleSeconds * points.Length) % points.Length;
+            int i  = Mathf.FloorToInt(phase);
+            int j  = (i + 1) % points.Length;
+            float frac = phase - i;
+
+            Transform A = points[i];
+            Transform B = points[j];
+            if (A == null || B == null) return;
+
+            centerPos = Vector3.Lerp(A.position, B.position, frac);
+            rightVec  = Vector3.Slerp(A.right,   B.right,   frac);
+            upVec     = Vector3.Slerp(A.up,      B.up,      frac);
+        }
+
+        _guidedBrush.transform.position =
+            centerPos + rightVec * xOff + upVec * (yOff - headOffsetY);
     }
 
     // ── Sequential bacteria death ─────────────────────────────────────────────

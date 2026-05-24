@@ -288,14 +288,14 @@ public class ARGameSetup
 
     static void AssignZoneData(SerializedObject so)
     {
+        // Legacy 6-zone setup using mouth_guide/ assets. New 11-zone wiring (with the
+        // mouthv2/ folder) is handled by a separate setup script.
         var entries = new (MouthZone zone, string ind, string anim)[]
         {
-            (MouthZone.UpperLeft,  "upper_left.png",  "brushing_upper_left.png"),
-            (MouthZone.UpperRight, "upper_right.png", "brushing_upper_right.png"),
-            (MouthZone.FrontUpper, "upper_front.png", "brushing_upper_front.png"),
-            (MouthZone.LowerLeft,  "lower_left.png",  "brushing_lower_left.png"),
-            (MouthZone.LowerRight, "lower_right.png", "brushing_lower_right.png"),
-            (MouthZone.FrontLower, "lower_front.png", "brushing_lower_front.png"),
+            (MouthZone.UpperExteriorLeft,  "upper_left.png",  "brushing_upper_left.png"),
+            (MouthZone.UpperExteriorRight, "upper_right.png", "brushing_upper_right.png"),
+            (MouthZone.LowerExteriorLeft,  "lower_left.png",  "brushing_lower_left.png"),
+            (MouthZone.LowerExteriorRight, "lower_right.png", "brushing_lower_right.png"),
         };
 
         var arr = so.FindProperty("zoneGuideData");

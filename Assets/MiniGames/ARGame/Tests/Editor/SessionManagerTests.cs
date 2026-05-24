@@ -6,9 +6,12 @@ using System.Collections.Generic;
 namespace BrushHeroes.ARGame.Tests
 {
     /// <summary>
-    /// Tests para SessionManager — ciclo de vida de la sesión, eventos,
-    /// avance entre pasos, fin exitoso, fallo y configuración del límite
-    /// de tiempo (180s en Dinámico, 0 en Solo Guía).
+    /// Tests for SessionManager — session lifecycle, events, manual step advancement,
+    /// successful end, failure, and time-limit configuration (198 s for Dinámico, 0 s for
+    /// Solo Guía). The new design routes the first step's notification through the
+    /// sign-phase coroutine, so OnStepChanged is fired AFTER StartSession returns; in
+    /// unit tests we exercise <c>AdvanceToNextStep</c> directly which still fires it
+    /// synchronously.
     /// </summary>
     public class SessionManagerTests
     {
@@ -18,9 +21,8 @@ namespace BrushHeroes.ARGame.Tests
         [SetUp]
         public void SetUp()
         {
-            // SessionManager.Awake() emite Debug.LogError cuando no encuentra
-            // un BacteriaSpawner en la escena. En pruebas unitarias no hay
-            // escena cargada, así que ignoramos esos errores esperados.
+            // SessionManager.Awake() emits a LogError when no BacteriaSpawner is in the
+            // scene; in unit tests there is none, so ignore those expected errors.
             LogAssert.ignoreFailingMessages = true;
 
             _root    = new GameObject("SessionManagerTestRoot");
@@ -34,7 +36,7 @@ namespace BrushHeroes.ARGame.Tests
             LogAssert.ignoreFailingMessages = false;
         }
 
-        // ── Estado inicial ───────────────────────────────────────────────────
+        // ── Initial state ────────────────────────────────────────────────────
 
         [Test]
         public void NewInstance_IsNotRunning()
@@ -49,11 +51,10 @@ namespace BrushHeroes.ARGame.Tests
         }
 
         [Test]
-        public void NewInstance_TotalTimeLimitDefaultsTo180Seconds()
+        public void NewInstance_TotalTimeLimitDefaultsTo198Seconds()
         {
-            // El requerimiento RD del módulo de RA establece un máximo de
-            // 180 segundos para una sesión en modo Dinámico.
-            Assert.AreEqual(180f, _session.TotalTimeLimit);
+            // Default brushing time: 11 zones × 18 s = 198 s. Sign phases (paused) do not count.
+            Assert.AreEqual(198f, _session.TotalTimeLimit);
         }
 
         // ── StartSession ─────────────────────────────────────────────────────
@@ -75,18 +76,24 @@ namespace BrushHeroes.ARGame.Tests
         }
 
         [Test]
-        public void StartSession_FiresOnStepChangedWithFirstStep()
+        public void StartSession_EntersTransitionForFirstSign()
         {
-            int callCount = 0;
-            int receivedIndex = -1;
-            _session.OnStepChanged += (step, idx) =>
-            {
-                callCount++;
-                receivedIndex = idx;
-            };
+            // The first sign is shown before brushing starts → IsInTransition is true
+            // immediately after StartSession until the sign coroutine completes.
             _session.StartSession();
-            Assert.AreEqual(1, callCount);
-            Assert.AreEqual(0, receivedIndex);
+            Assert.IsTrue(_session.IsInTransition,
+                "Después de StartSession debería estar en la fase del letrero (pausado).");
+        }
+
+        [Test]
+        public void StartSession_FiresOnZoneCompleteForFirstStep()
+        {
+            // OnZoneComplete now also fires for the first zone so the sign is shown.
+            SessionStep? captured = null;
+            _session.OnZoneComplete += step => captured = step;
+            _session.StartSession();
+            Assert.IsTrue(captured.HasValue,
+                "OnZoneComplete debe dispararse con la primera zona al iniciar la sesión.");
         }
 
         [Test]
@@ -100,20 +107,21 @@ namespace BrushHeroes.ARGame.Tests
         }
 
         [Test]
-        public void StartSession_PopulatesDefaultStepsCoveringAllSixZones()
+        public void StartSession_PopulatesDefaultStepsCoveringAllElevenZones()
         {
             _session.StartSession();
 
             var seen = new HashSet<MouthZone>();
             seen.Add(_session.CurrentZone);
-            for (int i = 0; i < 5; i++)
+            // 11 zones in the new session — 10 advances visit them all.
+            for (int i = 0; i < 10; i++)
             {
                 _session.AdvanceToNextStep();
                 if (_session.IsSessionRunning)
                     seen.Add(_session.CurrentZone);
             }
 
-            Assert.AreEqual(6, seen.Count, "La sesión por defecto debe cubrir las 6 zonas.");
+            Assert.AreEqual(11, seen.Count, "La sesión por defecto debe cubrir las 11 zonas.");
         }
 
         [Test]
@@ -128,7 +136,7 @@ namespace BrushHeroes.ARGame.Tests
         [Test]
         public void AdvanceToNextStep_NotRunning_NoOp()
         {
-            // Sin haber llamado StartSession, AdvanceToNextStep no hace nada.
+            // Without StartSession, AdvanceToNextStep does nothing.
             int countCalls = 0;
             _session.OnStepChanged += (s, i) => countCalls++;
             _session.AdvanceToNextStep();
@@ -148,19 +156,19 @@ namespace BrushHeroes.ARGame.Tests
         public void AdvanceToNextStep_FiresOnStepChangedEvent()
         {
             _session.StartSession();
-            int onStartCalls = 1; // OnStepChanged ya disparó una vez en StartSession
-            int totalCalls = onStartCalls;
-            _session.OnStepChanged += (s, i) => totalCalls++;
+            // Manual advance fires OnStepChanged synchronously, bypassing the sign phase.
+            int calls = 0;
+            _session.OnStepChanged += (s, i) => calls++;
             _session.AdvanceToNextStep();
-            Assert.AreEqual(2, totalCalls);
+            Assert.AreEqual(1, calls);
         }
 
         [Test]
         public void AdvanceToNextStep_BeyondLastStep_EndsSessionSuccessfully()
         {
             _session.StartSession();
-            // 6 zonas en la sesión por defecto. El sexto Advance lleva al fin.
-            for (int i = 0; i < 6; i++)
+            // 11 zones in the default session — the 11th Advance ends it.
+            for (int i = 0; i < 11; i++)
                 _session.AdvanceToNextStep();
 
             Assert.IsFalse(_session.IsSessionRunning, "Debe dejar de correr.");
@@ -174,7 +182,7 @@ namespace BrushHeroes.ARGame.Tests
             bool fired = false;
             _session.OnSessionEnded += () => fired = true;
 
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < 11; i++)
                 _session.AdvanceToNextStep();
 
             Assert.IsTrue(fired);
@@ -216,9 +224,9 @@ namespace BrushHeroes.ARGame.Tests
         [Test]
         public void FailSession_AfterEnd_NoOp()
         {
-            // Si la sesión ya terminó exitosamente, FailSession no debe dispararse.
+            // If the session already ended successfully, FailSession is a no-op.
             _session.StartSession();
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < 11; i++)
                 _session.AdvanceToNextStep();
 
             int failCount = 0;
@@ -227,13 +235,13 @@ namespace BrushHeroes.ARGame.Tests
             Assert.AreEqual(0, failCount);
         }
 
-        // ── Modo Solo Guía: timer deshabilitado ─────────────────────────────
+        // ── Modo Solo Guía: timer disabled ───────────────────────────────────
 
         [Test]
         public void TotalTimeLimit_SetToZero_DisablesRemainingTime()
         {
-            // Modo Solo Guía: GuidedModeController pone TotalTimeLimit=0 antes
-            // de StartSession. RemainingTime debe ser 0 en todo momento.
+            // GuidedModeController sets TotalTimeLimit = 0 before StartSession.
+            // RemainingTime must remain 0 throughout.
             _session.TotalTimeLimit = 0f;
             _session.StartSession();
             Assert.AreEqual(0f, _session.RemainingTime);

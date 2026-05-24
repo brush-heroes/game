@@ -77,8 +77,8 @@ namespace BrushHeroes.ARGame.Tests
         public void RegisterCleanResult_TargetZone_AddsTwoPoints()
         {
             _score.RegisterCleanResult(
-                cleanedZone:           MouthZone.UpperLeft,
-                currentTargetZone:     MouthZone.UpperLeft,
+                cleanedZone:           MouthZone.UpperExteriorLeft,
+                currentTargetZone:     MouthZone.UpperExteriorLeft,
                 targetZoneStillHasWork: true);
             Assert.AreEqual(2, _score.Score);
             Assert.AreEqual(1, _score.CleansInTargetZone);
@@ -90,8 +90,8 @@ namespace BrushHeroes.ARGame.Tests
         {
             _score.AddScore(10);
             _score.RegisterCleanResult(
-                cleanedZone:           MouthZone.LowerRight,
-                currentTargetZone:     MouthZone.UpperLeft,
+                cleanedZone:           MouthZone.LowerExteriorRight,
+                currentTargetZone:     MouthZone.UpperExteriorLeft,
                 targetZoneStillHasWork: true);
             Assert.AreEqual(9, _score.Score);
             Assert.AreEqual(0, _score.CleansInTargetZone);
@@ -103,8 +103,8 @@ namespace BrushHeroes.ARGame.Tests
         {
             _score.AddScore(10);
             _score.RegisterCleanResult(
-                cleanedZone:           MouthZone.LowerRight,
-                currentTargetZone:     MouthZone.UpperLeft,
+                cleanedZone:           MouthZone.LowerExteriorRight,
+                currentTargetZone:     MouthZone.UpperExteriorLeft,
                 targetZoneStillHasWork: false);
             Assert.AreEqual(10, _score.Score);
             Assert.AreEqual(1, _score.CleansOutsideTargetZone);
@@ -115,9 +115,9 @@ namespace BrushHeroes.ARGame.Tests
         {
             // 2 limpiezas correctas (+4), 1 incorrecta con trabajo pendiente (-1)
             // = 3 puntos finales.
-            _score.RegisterCleanResult(MouthZone.UpperLeft,  MouthZone.UpperLeft,  true);
-            _score.RegisterCleanResult(MouthZone.UpperLeft,  MouthZone.UpperLeft,  true);
-            _score.RegisterCleanResult(MouthZone.LowerRight, MouthZone.UpperLeft,  true);
+            _score.RegisterCleanResult(MouthZone.UpperExteriorLeft,  MouthZone.UpperExteriorLeft,  true);
+            _score.RegisterCleanResult(MouthZone.UpperExteriorLeft,  MouthZone.UpperExteriorLeft,  true);
+            _score.RegisterCleanResult(MouthZone.LowerExteriorRight, MouthZone.UpperExteriorLeft,  true);
             Assert.AreEqual(3, _score.Score);
         }
 
@@ -134,7 +134,7 @@ namespace BrushHeroes.ARGame.Tests
         {
             for (int i = 0; i < 5; i++) _score.RegisterSpawn();
             for (int i = 0; i < 5; i++)
-                _score.RegisterCleanResult(MouthZone.UpperLeft, MouthZone.UpperLeft, true);
+                _score.RegisterCleanResult(MouthZone.UpperExteriorLeft, MouthZone.UpperExteriorLeft, true);
             Assert.AreEqual(1f, _score.GetAccuracy(), 0.0001f);
         }
 
@@ -143,7 +143,7 @@ namespace BrushHeroes.ARGame.Tests
         {
             for (int i = 0; i < 10; i++) _score.RegisterSpawn();
             for (int i = 0; i < 5; i++)
-                _score.RegisterCleanResult(MouthZone.UpperLeft, MouthZone.UpperLeft, true);
+                _score.RegisterCleanResult(MouthZone.UpperExteriorLeft, MouthZone.UpperExteriorLeft, true);
             Assert.AreEqual(0.5f, _score.GetAccuracy(), 0.0001f);
         }
 
@@ -153,7 +153,7 @@ namespace BrushHeroes.ARGame.Tests
         public void GetTargetZoneFocusRatio_OnlyTargetZoneCleans_ReturnsOne()
         {
             for (int i = 0; i < 4; i++)
-                _score.RegisterCleanResult(MouthZone.UpperLeft, MouthZone.UpperLeft, true);
+                _score.RegisterCleanResult(MouthZone.UpperExteriorLeft, MouthZone.UpperExteriorLeft, true);
             Assert.AreEqual(1f, _score.GetTargetZoneFocusRatio(), 0.0001f);
         }
 
@@ -161,9 +161,9 @@ namespace BrushHeroes.ARGame.Tests
         public void GetTargetZoneFocusRatio_HalfInTargetHalfOutside_ReturnsHalf()
         {
             for (int i = 0; i < 2; i++)
-                _score.RegisterCleanResult(MouthZone.UpperLeft,  MouthZone.UpperLeft, true);
+                _score.RegisterCleanResult(MouthZone.UpperExteriorLeft,  MouthZone.UpperExteriorLeft, true);
             for (int i = 0; i < 2; i++)
-                _score.RegisterCleanResult(MouthZone.LowerRight, MouthZone.UpperLeft, true);
+                _score.RegisterCleanResult(MouthZone.LowerExteriorRight, MouthZone.UpperExteriorLeft, true);
             Assert.AreEqual(0.5f, _score.GetTargetZoneFocusRatio(), 0.0001f);
         }
 
@@ -174,8 +174,8 @@ namespace BrushHeroes.ARGame.Tests
         {
             _score.AddScore(50);
             _score.RegisterSpawn();
-            _score.RegisterCleanResult(MouthZone.UpperLeft, MouthZone.UpperLeft, true);
-            _score.RegisterCleanResult(MouthZone.LowerRight, MouthZone.UpperLeft, true);
+            _score.RegisterCleanResult(MouthZone.UpperExteriorLeft, MouthZone.UpperExteriorLeft, true);
+            _score.RegisterCleanResult(MouthZone.LowerExteriorRight, MouthZone.UpperExteriorLeft, true);
 
             _score.ResetSession();
 

@@ -6,12 +6,17 @@ using UnityEngine.Events;
 
 public enum MouthZone
 {
-    UpperLeft,
-    UpperRight,
-    FrontUpper,
-    LowerLeft,
-    LowerRight,
-    FrontLower
+    LowerExteriorLeft,    // 1
+    LowerExteriorRight,   // 2
+    UpperExteriorLeft,    // 3
+    UpperExteriorRight,   // 4
+    LowerInteriorLeft,    // 5
+    LowerInteriorRight,   // 6
+    UpperInteriorLeft,    // 7
+    UpperInteriorRight,   // 8
+    LowerSurface,         // 9
+    UpperSurface,         // 10
+    Tongue                // 11
 }
 
 [Serializable]
@@ -32,12 +37,13 @@ public class SessionManager : MonoBehaviour
     [SerializeField] BacteriaSpawner bacteriaSpawner;
 
     [Header("Time Limit")]
-    [Tooltip("Total seconds before the session fails. 0 = no limit (used in Guided mode).")]
-    [SerializeField] float totalTimeLimit = 180f;
+    [Tooltip("Total seconds of active brushing time before the session fails. 0 = no limit (used in Guided mode). " +
+             "Default is 11 zones × 18 s = 198 s. Sign phases (paused) do not count.")]
+    [SerializeField] float totalTimeLimit = 198f;
 
-    [Header("Zone Transition")]
-    [Tooltip("Seconds to pause between zones (brush freezes, notification shown).")]
-    [SerializeField] float zoneTransitionDuration = 2.5f;
+    [Header("Zone Transition (sign phase)")]
+    [Tooltip("Seconds during which the upcoming zone's sign is displayed and the brushing timer is paused.")]
+    [SerializeField] float zoneTransitionDuration = 3f;
 
     [Header("Unity Events (optional)")]
     [SerializeField] SessionStepChangedEvent onStepChangedUnity;
@@ -74,7 +80,8 @@ public class SessionManager : MonoBehaviour
     public event Action OnSessionStarted;
     public event Action OnSessionEnded;
     public event Action OnSessionFailed;
-    // Fires with the NEXT step right before the zone advances (only for intermediate zones).
+    // Fires with a step right before its sign phase begins (also fires for the very first step
+    // so the sign is shown at session start). Subscribers update the sign overlay UI.
     public event Action<SessionStep> OnZoneComplete;
 
     public UnityEvent<string> OnInstructionChanged = new UnityEvent<string>();
@@ -106,6 +113,8 @@ public class SessionManager : MonoBehaviour
     {
         if (!IsSessionRunning) return;
         if (IsPaused) return;
+        // Pause the brushing timer while the zone sign is being displayed.
+        if (IsInTransition) return;
 
         totalSessionTime += Time.deltaTime;
         stepTimer        += Time.deltaTime;
@@ -116,30 +125,56 @@ public class SessionManager : MonoBehaviour
             return;
         }
 
-        if (bacteriaSpawner == null || IsInTransition || _transitionPending) return;
+        if (_transitionPending) return;
 
-        if (bacteriaSpawner.IsZoneComplete(CurrentZone))
+        // Time-based zone advance: each zone lasts `step.duration` seconds of active brushing.
+        // Early completion (all bacteria cleaned in this zone) also advances.
+        SessionStep currentStep = GetCurrentStep();
+        bool durationElapsed = currentStep.duration > 0 && stepTimer >= currentStep.duration;
+        bool zoneFinishedEarly = bacteriaSpawner != null && bacteriaSpawner.IsZoneComplete(CurrentZone);
+
+        if (durationElapsed || zoneFinishedEarly)
         {
             _transitionPending = true;
-            StartCoroutine(ZoneTransitionCoroutine());
+            StartCoroutine(AdvanceCoroutine());
         }
     }
 
-    IEnumerator ZoneTransitionCoroutine()
+    IEnumerator AdvanceCoroutine()
+    {
+        int nextIndex = currentStepIndex + 1;
+        if (nextIndex >= sessionSteps.Count)
+        {
+            // Last zone finished — end the session successfully (no sign phase).
+            completedAllSteps = true;
+            _transitionPending = false;
+            EndSession();
+            yield break;
+        }
+
+        // Advance index now so OnZoneComplete reports the upcoming zone consistently.
+        currentStepIndex = nextIndex;
+        yield return ShowSignThenStartZone();
+        _transitionPending = false;
+    }
+
+    /// <summary>
+    /// Pauses the brushing timer, shows the sign for the current step for
+    /// <see cref="zoneTransitionDuration"/> seconds, then starts that zone's brushing phase.
+    /// </summary>
+    IEnumerator ShowSignThenStartZone()
     {
         IsInTransition = true;
 
-        int nextIndex = currentStepIndex + 1;
-        if (nextIndex < sessionSteps.Count)
-        {
-            // Notify listeners about the upcoming zone (for the notification overlay).
-            OnZoneComplete?.Invoke(sessionSteps[nextIndex]);
-            yield return new WaitForSeconds(zoneTransitionDuration);
-        }
+        SessionStep step = GetCurrentStep();
+        OnZoneComplete?.Invoke(step);
 
-        IsInTransition    = false;
-        _transitionPending = false;
-        AdvanceToNextStep();
+        if (zoneTransitionDuration > 0f)
+            yield return new WaitForSeconds(zoneTransitionDuration);
+
+        IsInTransition = false;
+        stepTimer = 0f;
+        NotifyCurrentStepChanged();
     }
 
     // ── Session lifecycle ────────────────────────────────────────────────────
@@ -168,9 +203,14 @@ public class SessionManager : MonoBehaviour
         Debug.Log("[SessionManager] Session started.");
         OnSessionStarted?.Invoke();
         onSessionStartedUnity?.Invoke();
-        NotifyCurrentStepChanged();
+
+        // Show the sign for the first zone before brushing starts.
+        StartCoroutine(ShowSignThenStartZone());
     }
 
+    /// <summary>
+    /// Manually skip to the next step (used by guided mode or tests). Bypasses the sign phase.
+    /// </summary>
     public void AdvanceToNextStep()
     {
         if (!IsSessionRunning) return;
@@ -253,15 +293,20 @@ public class SessionManager : MonoBehaviour
         if (sessionSteps != null && sessionSteps.Count > 0) return;
         sessionSteps = new List<SessionStep>
         {
-            NewStep(MouthZone.UpperLeft,  "¡Cepilla los dientes superiores izquierdos!"),
-            NewStep(MouthZone.UpperRight, "¡Cepilla los dientes superiores derechos!"),
-            NewStep(MouthZone.FrontUpper, "¡Cepilla la parte delantera superior!"),
-            NewStep(MouthZone.LowerLeft,  "¡Cepilla los dientes inferiores izquierdos!"),
-            NewStep(MouthZone.LowerRight, "¡Cepilla los dientes inferiores derechos!"),
-            NewStep(MouthZone.FrontLower, "¡Cepilla la parte delantera inferior!")
+            NewStep(MouthZone.LowerExteriorLeft,  "¡Cepilla los dientes inferiores izquierdos por fuera!"),
+            NewStep(MouthZone.LowerExteriorRight, "¡Cepilla los dientes inferiores derechos por fuera!"),
+            NewStep(MouthZone.UpperExteriorLeft,  "¡Cepilla los dientes superiores izquierdos por fuera!"),
+            NewStep(MouthZone.UpperExteriorRight, "¡Cepilla los dientes superiores derechos por fuera!"),
+            NewStep(MouthZone.LowerInteriorLeft,  "¡Cepilla los dientes inferiores izquierdos por dentro!"),
+            NewStep(MouthZone.LowerInteriorRight, "¡Cepilla los dientes inferiores derechos por dentro!"),
+            NewStep(MouthZone.UpperInteriorLeft,  "¡Cepilla los dientes superiores izquierdos por dentro!"),
+            NewStep(MouthZone.UpperInteriorRight, "¡Cepilla los dientes superiores derechos por dentro!"),
+            NewStep(MouthZone.LowerSurface,       "¡Cepilla la superficie de los dientes inferiores!"),
+            NewStep(MouthZone.UpperSurface,       "¡Cepilla la superficie de los dientes superiores!"),
+            NewStep(MouthZone.Tongue,             "¡Cepilla la lengua!")
         };
     }
 
     static SessionStep NewStep(MouthZone zone, string instruction)
-        => new SessionStep { zone = zone, duration = 20f, instructionText = instruction };
+        => new SessionStep { zone = zone, duration = 18f, instructionText = instruction };
 }

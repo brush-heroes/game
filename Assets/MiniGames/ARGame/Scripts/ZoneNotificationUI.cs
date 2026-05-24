@@ -88,12 +88,17 @@ public class ZoneNotificationUI : MonoBehaviour
 
     static string GetZoneName(MouthZone zone) => zone switch
     {
-        MouthZone.UpperLeft  => "Superior Izquierdo",
-        MouthZone.UpperRight => "Superior Derecho",
-        MouthZone.FrontUpper => "Frontal Superior",
-        MouthZone.LowerLeft  => "Inferior Izquierdo",
-        MouthZone.LowerRight => "Inferior Derecho",
-        MouthZone.FrontLower => "Frontal Inferior",
+        MouthZone.LowerExteriorLeft  => "Inferior izquierda — exterior",
+        MouthZone.LowerExteriorRight => "Inferior derecha — exterior",
+        MouthZone.UpperExteriorLeft  => "Superior izquierda — exterior",
+        MouthZone.UpperExteriorRight => "Superior derecha — exterior",
+        MouthZone.LowerInteriorLeft  => "Inferior izquierda — interior",
+        MouthZone.LowerInteriorRight => "Inferior derecha — interior",
+        MouthZone.UpperInteriorLeft  => "Superior izquierda — interior",
+        MouthZone.UpperInteriorRight => "Superior derecha — interior",
+        MouthZone.LowerSurface       => "Superficie inferior",
+        MouthZone.UpperSurface       => "Superficie superior",
+        MouthZone.Tongue             => "Lengua",
         _ => zone.ToString()
     };
 }
