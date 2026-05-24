@@ -181,6 +181,7 @@ public class BrushEndScreen : MonoBehaviour
     */
     public void GoToMenu()
     {
+        BrushingPauseManager.EnsureUnpaused();
         BrushingMusicManager.StopAndClear();
         SceneManager.LoadScene("MenuScene");
     }
